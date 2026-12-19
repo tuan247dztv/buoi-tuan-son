@@ -6,6 +6,17 @@
   <meta name="description" content="Bưởi Tuấn Sơn — Vườn bưởi đặc sản tuyển chọn: Bưởi Diễn lão vườn, Bưởi Da Xanh ruột hồng, Bưởi Năm Roi không hạt và Hộp quà biếu cao cấp." />
   <meta name="theme-color" content="#1B4332" />
   <title>Bưởi Tuấn Sơn — Đặc Sản Vườn Nhà Tuyển Chọn</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./avatar.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bưởi Tuấn Sơn — Đặc Sản Vườn Nhà Tuyển Chọn" />
+  <meta property="og:description" content="Bưởi Tuấn Sơn — Vườn bưởi đặc sản tuyển chọn: Bưởi Diễn lão vườn, Bưởi Da Xanh ruột hồng, Bưởi Năm Roi không hạt và Hộp quà biếu cao cấp." />
+  <meta property="og:url" content="https://bitunsncsnvnnhtuynchn.vercel.app/" />
+  <meta property="og:image" content="https://bitunsncsnvnnhtuynchn.vercel.app/avatar.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bưởi Tuấn Sơn — Đặc Sản Vườn Nhà Tuyển Chọn" />
+  <meta name="twitter:description" content="Vườn bưởi đặc sản tuyển chọn Bưởi Tuấn Sơn." />
+  <meta name="twitter:image" content="https://bitunsncsnvnnhtuynchn.vercel.app/avatar.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -851,6 +862,35 @@
     <div id="detailModalContent"></div>
   </div>
 
+  <!-- ==================== BUY CONTACT MODAL ==================== -->
+  <div id="buyContactModal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="buyContactTitle" style="max-width: 420px;">
+    <div class="p-6">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--border);">
+        <div>
+          <h2 id="buyContactTitle" class="font-display font-bold text-xl">Liên hệ mua hàng</h2>
+          <p id="buyContactProduct" class="text-xs mt-1" style="color: var(--text-muted);"></p>
+        </div>
+        <button type="button" id="closeBuyContactBtn" class="btn-ghost w-8 h-8 flex items-center justify-center shrink-0" aria-label="Đóng">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="pt-5 space-y-3">
+        <a href="https://www.facebook.com/son.bui.60374" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 w-full py-3.5 px-4 rounded-2xl text-sm font-semibold no-underline transition-opacity hover:opacity-90" style="background: #1877F2; color: #FFFFFF;">
+          <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center font-bold text-xs">f</span>
+          <span>Liên hệ qua Facebook</span>
+        </a>
+        <a href="https://zalo.me/0976388240" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 w-full py-3.5 px-4 rounded-2xl text-sm font-semibold no-underline transition-opacity hover:opacity-90" style="background: #0068FF; color: #FFFFFF;">
+          <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center font-bold text-xs">Z</span>
+          <span>Liên hệ qua Zalo • 0976.388.240</span>
+        </a>
+        <a href="tel:0976388240" class="flex items-center justify-center gap-2.5 w-full py-3.5 px-4 rounded-2xl text-sm font-semibold no-underline border transition-opacity hover:opacity-90" style="background: var(--bg-page); border-color: var(--border); color: var(--text-primary);">
+          <i data-lucide="phone" class="w-4 h-4" style="color: var(--accent);"></i>
+          <span class="font-mono-num">Gọi SĐT: 0976.388.240</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== CHECKOUT MODAL ==================== -->
   <div id="checkoutModal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
     <div class="p-6 md:p-7">
@@ -1298,8 +1338,8 @@
                   </div>
                   <div class="flex items-center gap-2">
                     <button type="button" data-open-detail="${p.id}" class="btn-ghost px-3 py-2 text-xs">Chi tiết</button>
-                    <button type="button" data-add-cart="${p.id}" class="btn-3d btn-3d-primary px-3.5 py-2 text-xs">
-                      ${inCart ? `Đã thêm (${inCart.qty})` : '+ Giỏ hàng'}
+                    <button type="button" data-buy-contact="${p.id}" class="btn-3d btn-3d-primary px-3.5 py-2 text-xs">
+                      Mua hàng
                     </button>
                   </div>
                 </div>
@@ -1525,12 +1565,26 @@
       const cartDrawer = document.getElementById('cartDrawer');
       const detailModal = document.getElementById('detailModal');
       const checkoutModal = document.getElementById('checkoutModal');
+      const buyContactModal = document.getElementById('buyContactModal');
 
       function closeAllOverlays() {
         backdrop.classList.remove('open');
         cartDrawer.classList.remove('open');
         detailModal.classList.remove('open');
         checkoutModal.classList.remove('open');
+        if (buyContactModal) buyContactModal.classList.remove('open');
+      }
+
+      function openBuyContactModal(productId) {
+        const p = PRODUCTS.find(x => x.id === productId);
+        const label = document.getElementById('buyContactProduct');
+        if (label) {
+          label.textContent = p ? `${p.name} • ${formatVND(p.price)}` : 'Bưởi Tuấn Sơn';
+        }
+        closeAllOverlays();
+        backdrop.classList.add('open');
+        if (buyContactModal) buyContactModal.classList.add('open');
+        if (window.lucide) lucide.createIcons();
       }
 
       function openCart() {
@@ -1590,7 +1644,7 @@
               </div>
 
               <div class="flex gap-2.5 pt-1">
-                <button type="button" data-modal-add="${p.id}" class="btn-3d btn-3d-primary flex-1 py-3 text-sm">+ Thêm vào giỏ hàng</button>
+                <button type="button" data-modal-buy="${p.id}" class="btn-3d btn-3d-primary flex-1 py-3 text-sm">Mua hàng</button>
               </div>
             </div>
           </div>
@@ -1602,12 +1656,10 @@
 
         const closeBtn = document.getElementById('closeDetailBtn');
         if (closeBtn) closeBtn.addEventListener('click', closeAllOverlays);
-        const addBtn = content.querySelector('[data-modal-add]');
-        if (addBtn) {
-          addBtn.addEventListener('click', () => {
-            addToCart(p.id, 1);
-            closeAllOverlays();
-            openCart();
+        const buyBtn = content.querySelector('[data-modal-buy]');
+        if (buyBtn) {
+          buyBtn.addEventListener('click', () => {
+            openBuyContactModal(p.id);
           });
         }
       }
@@ -1684,7 +1736,16 @@
       });
 
       /* Global Delegated Clicks (Products, Quiz, Quick Add, Promo Copy) */
+      const closeBuyContactBtn = document.getElementById('closeBuyContactBtn');
+      if (closeBuyContactBtn) closeBuyContactBtn.addEventListener('click', closeAllOverlays);
+
       document.addEventListener('click', (e) => {
+        const buyContactBtn = e.target.closest('[data-buy-contact]');
+        if (buyContactBtn) {
+          openBuyContactModal(buyContactBtn.dataset.buyContact);
+          return;
+        }
+
         const addBtn = e.target.closest('[data-add-cart], [data-quick-add]');
         if (addBtn) {
           const id = addBtn.dataset.addCart || addBtn.dataset.quickAdd;
