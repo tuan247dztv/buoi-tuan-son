@@ -1333,6 +1333,18 @@
         return new Intl.NumberFormat('vi-VN').format(Math.round(amount)) + 'đ';
       }
 
+      function getPriceUnitLabel(p) {
+        if (p && p.priceUnit && String(p.priceUnit).trim()) {
+          const u = String(p.priceUnit).trim();
+          return u.startsWith('/') ? u : '/' + u;
+        }
+        const unitText = String((p && p.unit) || '').toLowerCase();
+        if (unitText.includes('hộp')) return '/hộp';
+        if (unitText.includes('thùng')) return '/thùng';
+        if (unitText.includes('set') || unitText.includes('combo')) return '/set';
+        return '/kg';
+      }
+
       /* Toast helper */
       function showToast(message) {
         const stack = document.getElementById('toastStack');
@@ -1478,8 +1490,8 @@
 
                 <div class="pt-3 border-t flex items-center justify-between gap-2" style="border-color: var(--border);">
                   <div>
-                    <div class="font-mono-num font-bold text-lg" style="color: var(--accent);">${formatVND(p.price)}</div>
-                    <div class="font-mono-num text-xs line-through" style="color: var(--text-muted);">${formatVND(p.originalPrice)}</div>
+                    <div class="font-mono-num font-bold text-lg whitespace-nowrap" style="color: var(--accent);">${formatVND(p.price)}<span class="text-xs font-semibold opacity-80">${getPriceUnitLabel(p)}</span></div>
+                    <div class="font-mono-num text-xs line-through whitespace-nowrap" style="color: var(--text-muted);">${formatVND(p.originalPrice)}${getPriceUnitLabel(p)}</div>
                   </div>
                   <div class="flex items-center gap-2">
                     <button type="button" data-open-detail="${p.id}" class="btn-ghost px-3 py-2 text-xs">Chi tiết</button>
@@ -1745,8 +1757,8 @@
         const label = document.getElementById('buyContactProduct');
         const preview = document.getElementById('buyContactMsgPreview');
         if (p) {
-          if (label) label.textContent = `${p.name} • ${formatVND(p.price)}`;
-          currentBuyMessage = `Chào vườn, mình muốn hỏi mua ${p.name} (${formatVND(p.price)}) ạ.`;
+          if (label) label.textContent = `${p.name} • ${formatVND(p.price)}${getPriceUnitLabel(p)}`;
+          currentBuyMessage = `Chào vườn, mình muốn hỏi mua ${p.name} (${formatVND(p.price)}${getPriceUnitLabel(p)}) ạ.`;
         } else {
           if (label) label.textContent = 'Bưởi Tuấn Sơn';
           currentBuyMessage = 'Chào vườn, mình muốn hỏi mua bưởi Tuấn Sơn ạ.';
@@ -1796,8 +1808,8 @@
               </div>
 
               <div class="flex items-baseline gap-2.5">
-                <span class="font-mono-num font-bold text-2xl" style="color: var(--accent);">${formatVND(p.price)}</span>
-                <span class="font-mono-num text-sm line-through" style="color: var(--text-muted);">${formatVND(p.originalPrice)}</span>
+                <span class="font-mono-num font-bold text-2xl whitespace-nowrap" style="color: var(--accent);">${formatVND(p.price)}<span class="text-sm font-semibold opacity-80">${getPriceUnitLabel(p)}</span></span>
+                <span class="font-mono-num text-sm line-through whitespace-nowrap" style="color: var(--text-muted);">${formatVND(p.originalPrice)}${getPriceUnitLabel(p)}</span>
                 <span class="text-xs" style="color: var(--text-muted);">/ ${p.unit}</span>
               </div>
 
