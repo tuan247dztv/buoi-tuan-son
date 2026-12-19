@@ -466,6 +466,44 @@
       white-space: nowrap;
     }
     .nav-link-btn:hover { color: var(--accent); }
+
+    /* Marquee Ticker (#5) */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--accent-soft);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: buoiMarquee 26s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes buoiMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+    /* Quick Weight Chips (#1) */
+    .qty-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .qty-chip.active, .qty-chip:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
   </style>
 </head>
 <body>
@@ -521,6 +559,8 @@
             <div class="nav-drop-panel" role="menu">
               <a href="#chon-buoi" class="nav-drop-item">Trợ lý chọn bưởi</a>
               <a href="#bao-quan" class="nav-drop-item">Bí kíp bảo quản bưởi</a>
+              <a href="#truy-xuat" class="nav-drop-item">Truy xuất nguồn gốc (QR)</a>
+              <a href="#khach-khen" class="nav-drop-item">Ảnh khách khen thật</a>
               <a href="#danh-gia" class="nav-drop-item">Đánh giá khách hàng</a>
             </div>
           </div>
@@ -816,6 +856,89 @@
       </div>
     </section>
 
+    <!-- ==================== PRESET BUNDLES (#3) ==================== -->
+    <section id="goi-mua-nhanh" class="py-10 md:py-14">
+      <div class="container-main">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <div class="text-xs font-bold uppercase tracking-widest mb-2" style="color: var(--accent-warm);">Chọn nhanh theo nhu cầu</div>
+          <h2 class="font-display font-bold text-2xl md:text-3xl">Gói Bưởi Dễ Chọn Tại Vườn</h2>
+          <p class="text-xs sm:text-sm mt-2" style="color: var(--text-muted);">Không chắc nên lấy mấy cân? Chọn sẵn một gói bên dưới, vườn sẽ chọn quả già đều và báo giá tốt nhất qua Zalo/Facebook.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="clay-card p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-warm);">Ăn thử</div>
+              <h3 class="font-display font-bold text-lg">Gói Gia Đình Nhỏ</h3>
+              <p class="text-xs leading-relaxed" style="color: var(--text-muted);">Khoảng 5kg (3–4 quả đều tay), phù hợp ăn thử vị bưởi mới cắt tại vườn.</p>
+            </div>
+            <button type="button" data-buy-bundle="Gói ăn thử Gia Đình Nhỏ (khoảng 5kg)" class="btn-3d btn-3d-primary w-full py-2.5 text-xs">Chọn gói 5kg</button>
+          </article>
+          <article class="clay-card p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent);">Bán chạy</div>
+              <h3 class="font-display font-bold text-lg">Thùng Tiết Kiệm</h3>
+              <p class="text-xs leading-relaxed" style="color: var(--text-muted);">Khoảng 10kg đóng thùng thoáng khí, để héo nhẹ vỏ ăn càng ngọt đậm.</p>
+            </div>
+            <button type="button" data-buy-bundle="Thùng Tiết Kiệm Gia Đình (khoảng 10kg)" class="btn-3d btn-3d-primary w-full py-2.5 text-xs">Chọn thùng 10kg</button>
+          </article>
+          <article class="clay-card p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-warm);">Quà biếu</div>
+              <h3 class="font-display font-bold text-lg">Hộp Quà Biếu Tết</h3>
+              <p class="text-xs leading-relaxed" style="color: var(--text-muted);">Chọn quả đẹp mã, cuống lá gọn gàng, kèm hộp/túi lịch sự tặng người thân.</p>
+            </div>
+            <button type="button" data-buy-bundle="Hộp Quà Biếu Tết / Tân gia (nhờ vườn tư vấn mẫu & giá)" class="btn-3d btn-3d-primary w-full py-2.5 text-xs">Hỏi mẫu quà biếu</button>
+          </article>
+          <article class="clay-card p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent);">Giá sỉ</div>
+              <h3 class="font-display font-bold text-lg">Đơn Sỉ &amp; Công Ty</h3>
+              <p class="text-xs leading-relaxed" style="color: var(--text-muted);">Nhận đặt số lượng lớn từ 30kg trở lên cho cửa hàng, đại lý và công ty.</p>
+            </div>
+            <button type="button" data-buy-bundle="Đơn sỉ / Quà biếu công ty (từ 30kg trở lên — xin báo giá sỉ)" class="btn-ghost w-full py-2.5 text-xs font-semibold">Báo giá sỉ</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QR TRACEABILITY (#2) ==================== -->
+    <section id="truy-xuat" class="py-10 md:py-14">
+      <div class="container-main">
+        <div class="clay-card p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-8 space-y-3">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider" style="background: var(--accent-soft); color: var(--accent);">
+              <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+              <span>Truy xuất nguồn gốc vườn</span>
+            </div>
+            <h2 class="font-display font-bold text-2xl md:text-3xl">Bưởi Sạch Tuấn Sơn — Tân Lạc, Phú Thọ</h2>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Quét mã QR dán trên thùng hoặc hộp quà để xem nhanh nguồn gốc nhà vườn, hướng dẫn bảo quản đúng cách và đặt lại dễ dàng khi gia đình dùng hết.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
+              <div class="rounded-xl p-3 border" style="background: var(--bg-page); border-color: var(--border);">
+                <div class="font-semibold" style="color: var(--text-muted);">Nguồn gốc</div>
+                <div class="font-bold mt-0.5">Tân Lạc, Phú Thọ</div>
+              </div>
+              <div class="rounded-xl p-3 border" style="background: var(--bg-page); border-color: var(--border);">
+                <div class="font-semibold" style="color: var(--text-muted);">Cam kết</div>
+                <div class="font-bold mt-0.5">Bao ăn 1 đổi 1</div>
+              </div>
+              <div class="rounded-xl p-3 border" style="background: var(--bg-page); border-color: var(--border);">
+                <div class="font-semibold" style="color: var(--text-muted);">Liên hệ vườn</div>
+                <div class="font-bold font-mono-num mt-0.5">0976.388.240</div>
+              </div>
+            </div>
+          </div>
+          <div class="md:col-span-4 flex flex-col items-center gap-2.5">
+            <div class="p-3 rounded-2xl border shadow-sm" style="background: #FAF7F0; border-color: var(--border);">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQMAAABAK/OWAAAABlBMVEX69/AbQzJu7BiNAAAACXBIWXMAAA7EAAAOxAGVKw4bAAACE0lEQVR4nO2aPbLDIAyElXHh0kfwUTiafbQcxUdwSZGJHkgI44yTvDZotwrwkWpHf4YIgv6jiU1RF08Kj3Imi3q+g+6LfpajJVLe20iAaM44roJ2Ts9yukS9euN7usqcLFboIJYC3TGd40eik1bxhZgGNOhXVyXNGl/GbKmShED3SquyT/ZbtgZpPFF9yDugPdFsKnTKOwOvo+Sd+VMdC9oTfaUhH5JGn+8C/Zv0ZCZZ9MdmPYlUHGKa+8irlqmg/dJSn+SNkbOLcn0i8STTbH9Fp94VdC+0FBXvelejq09Ae6S1Vy0bKbhsQqu4yuIJaLc0Waebd59WjEabcZDknaYsBd0Jna0xiDXyWOMmxajmHb0dzETWwYB2SSdgU+Nw47Ql6qkEl9CcgO6GVp+wjrxPverU+uToYEC7pJNSZRqiDj61/HhIEtqptDMvWQp0H/QkpyoBdC1zTVP6q73mHdA+aQkhIdZUQ8fI2xZCq6tAO6YHSS2jphYZfHKZllfLHVNQ0P3Qs8QPZutJwqOYxvwSLQ+Bdku3spKE7LYugt4B3Rd9/oYupPrEehJ7kyMC7ZZu3uRII0tlulVoknKELl7wgHZGz2Kp5fT+W400m98Wbr+4g+6Pbr+4Z9Uk9OYVMGifNJdnOJaEdDYmuvYg6F+mVeYTts9lWovoYp1AO6erbdq8s1Jd6Cj9qo4F7YiGoO/6AxdvKzp8msLxAAAAAElFTkSuQmCC" alt="Mã QR truy xuất nguồn gốc Bưởi Tuấn Sơn" class="w-40 h-40 object-contain rounded-lg" />
+            </div>
+            <div class="text-[11px] font-semibold text-center" style="color: var(--text-muted);">Quét để mở trang nguồn gốc &amp; đặt hàng</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== POMELO CARE & STORAGE TIPS ==================== -->
     <section id="bao-quan" class="py-10 md:py-14">
       <div class="container-main">
@@ -846,6 +969,20 @@
             <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Quả bưởi ngon có cuống gọn, vỏ căng mịn đều màu và cầm chắc nặng tay so với kích thước.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== CUSTOMER FEEDBACK PHOTOS (#5) ==================== -->
+    <section id="khach-khen" class="py-10 md:py-14">
+      <div class="container-main">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-widest mb-2" style="color: var(--accent-warm);">Hình ảnh thực tế</div>
+            <h2 class="font-display font-bold text-2xl md:text-3xl">Khách Khen Thật Tại Nhà</h2>
+          </div>
+          <a href="#danh-gia" class="text-xs font-semibold underline no-underline" style="color: var(--accent);">Xem đánh giá chi tiết →</a>
+        </div>
+        <div id="customerFeedbackGallery" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
       </div>
     </section>
 
@@ -908,6 +1045,24 @@
 
           <!-- Right: Live Customer Reviews List (7 cols) -->
           <div id="reviewsListContainer" class="lg:col-span-7 space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEASONAL NOTIFY / PRE-ORDER (#6) ==================== -->
+    <section id="dat-truoc" class="py-10">
+      <div class="container-main">
+        <div class="clay-card p-6 md:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6" style="background: linear-gradient(135deg, var(--accent-soft), var(--bg-surface));">
+          <div class="max-w-xl space-y-2">
+            <div class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent-warm);">Đợt cắt mới &amp; vụ Tết</div>
+            <h2 class="font-display font-bold text-2xl">Nhận Báo Khi Có Lứa Bưởi Ngon Mới</h2>
+            <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Để lại tên &amp; số điện thoại đặt trước hoặc nhắn thẳng Zalo để vườn giữ quả đẹp khi đến đợt cắt.</p>
+          </div>
+          <form id="preorderForm" class="w-full lg:w-auto flex flex-col sm:flex-row gap-2.5">
+            <input id="preorderName" type="text" placeholder="Tên của bạn" class="field-input sm:w-40 text-xs" />
+            <input id="preorderPhone" type="tel" required placeholder="Số điện thoại / Zalo *" class="field-input sm:w-48 text-xs font-mono-num" />
+            <button type="submit" class="btn-3d btn-3d-primary px-5 py-2.5 text-xs whitespace-nowrap">Đăng ký báo đợt cắt</button>
+          </form>
         </div>
       </div>
     </section>
@@ -1002,6 +1157,15 @@
     <div id="detailModalContent"></div>
   </div>
 
+  <!-- ==================== FEEDBACK PHOTO LIGHTBOX ==================== -->
+  <div id="photoLightbox" class="hidden fixed inset-0 z-[100] bg-black/80 p-4 flex items-center justify-center" role="dialog" aria-modal="true">
+    <div class="relative max-w-2xl w-full flex flex-col items-center gap-3">
+      <button type="button" id="closeLightboxBtn" class="absolute -top-11 right-0 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer" aria-label="Đóng ảnh">✕</button>
+      <img id="lightboxImg" src="" alt="Ảnh khách khen" class="max-h-[78vh] w-auto rounded-2xl shadow-2xl border border-white/15" />
+      <div id="lightboxCaption" class="text-white/90 text-xs sm:text-sm text-center"></div>
+    </div>
+  </div>
+
   <!-- ==================== BUY CONTACT MODAL ==================== -->
   <div id="buyContactModal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="buyContactTitle" style="max-width: 420px;">
     <div class="p-6">
@@ -1015,6 +1179,20 @@
         </button>
       </div>
       <div class="pt-4 space-y-3">
+        <div id="buyCalcWrap" class="rounded-2xl p-3.5 border space-y-2.5" style="background: var(--bg-page); border-color: var(--border);">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold" style="color: var(--text-secondary);">Chọn nhanh số lượng (<span id="buyCalcUnitLabel">kg</span>)</span>
+            <span class="font-mono-num font-bold text-sm" style="color: var(--accent);" id="buyCalcTotal">0đ</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" class="qty-chip" data-qty-preset="3">3</button>
+            <button type="button" class="qty-chip active" data-qty-preset="5">5</button>
+            <button type="button" class="qty-chip" data-qty-preset="10">10</button>
+            <button type="button" class="qty-chip" data-qty-preset="15">15</button>
+            <input id="buyQtyInput" type="number" min="1" max="500" step="1" value="5" aria-label="Số lượng" class="field-input font-mono-num text-xs py-1.5 px-2.5 w-20 text-center" />
+          </div>
+          <div class="text-[10px]" style="color: var(--text-muted);">Số tiền tạm tính chưa bao gồm phí vận chuyển (nếu có).</div>
+        </div>
         <div class="rounded-xl px-3 py-2 text-[11px] flex items-center justify-between gap-2 border" style="background: var(--bg-page); border-color: var(--border); color: var(--text-secondary);">
           <span id="buyContactMsgPreview" class="truncate">Chào vườn, mình muốn hỏi mua bưởi ạ.</span>
           <button type="button" id="copyBuyMsgBtn" class="shrink-0 font-semibold underline cursor-pointer" style="color: var(--accent);">Sao chép</button>
@@ -1681,7 +1859,53 @@
         else state.cart.push({ id: productId, qty });
         saveState();
         renderCart();
-        renderProducts();
+        function renderCustomerFeedbackGallery() {
+        const container = document.getElementById('customerFeedbackGallery');
+        if (!container) return;
+        let items = [];
+        try {
+          const raw = localStorage.getItem('buoi_tuanson_feedback_v1');
+          if (raw) items = JSON.parse(raw);
+          if (!Array.isArray(items)) items = [];
+        } catch (_) {
+          items = [];
+        }
+        if (!items.length) {
+          container.innerHTML = `<div class="col-span-full clay-card p-6 text-center text-xs sm:text-sm" style="color: var(--text-muted);">Ảnh chụp khách nhận bưởi &amp; tin nhắn khen sẽ được nhà vườn cập nhật sớm tại đây. Bạn có thể xem thêm trên <a href="https://www.facebook.com/son.bui.60374" target="_blank" rel="noopener noreferrer" class="font-semibold underline" style="color: var(--accent);">Facebook Tuấn Sơn</a>.</div>`;
+          return;
+        }
+        container.innerHTML = items.map(item => `
+          <figure class="clay-card overflow-hidden cursor-pointer group m-0" data-zoom-fb="${item.id}">
+            <div class="aspect-square overflow-hidden">
+              <img src="${item.image}" alt="${escapeHTML(item.caption || 'Ảnh phản hồi khách hàng')}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            </div>
+            ${item.caption ? `<figcaption class="p-3 text-xs leading-snug" style="color: var(--text-secondary);">${escapeHTML(item.caption)}</figcaption>` : ''}
+          </figure>
+        `).join('');
+
+        container.querySelectorAll('[data-zoom-fb]').forEach(el => {
+          el.addEventListener('click', () => {
+            const found = items.find(x => x.id === el.dataset.zoomFb);
+            if (!found) return;
+            const lb = document.getElementById('photoLightbox');
+            document.getElementById('lightboxImg').src = found.image;
+            document.getElementById('lightboxCaption').textContent = found.caption || '';
+            if (lb) lb.classList.remove('hidden');
+          });
+        });
+      }
+
+      const closeLbBtn = document.getElementById('closeLightboxBtn');
+      const lbEl = document.getElementById('photoLightbox');
+      if (closeLbBtn && lbEl) {
+        closeLbBtn.addEventListener('click', () => lbEl.classList.add('hidden'));
+        lbEl.addEventListener('click', (e) => {
+          if (e.target === lbEl) lbEl.classList.add('hidden');
+        });
+      }
+
+      renderCustomerFeedbackGallery();
+      renderProducts();
         showToast(`Đã thêm "${p.name}" vào giỏ hàng`);
       }
 
@@ -1733,6 +1957,40 @@
       }
 
       let currentBuyMessage = 'Chào vườn, mình muốn hỏi mua bưởi Tuấn Sơn ạ.';
+      let activeBuyProduct = null;
+      let activeBundleText = '';
+
+      function updateBuyCalc() {
+        const calcWrap = document.getElementById('buyCalcWrap');
+        const qtyInput = document.getElementById('buyQtyInput');
+        const unitLabel = document.getElementById('buyCalcUnitLabel');
+        const totalEl = document.getElementById('buyCalcTotal');
+        const preview = document.getElementById('buyContactMsgPreview');
+
+        if (activeBundleText) {
+          if (calcWrap) calcWrap.classList.add('hidden');
+          currentBuyMessage = `Chào vườn, mình muốn hỏi đặt ${activeBundleText} ạ.`;
+          if (preview) preview.textContent = currentBuyMessage;
+          return;
+        }
+
+        if (activeBuyProduct) {
+          if (calcWrap) calcWrap.classList.remove('hidden');
+          const rawUnit = getPriceUnitLabel(activeBuyProduct).replace(/^\//, '') || 'kg';
+          const qty = Math.max(1, Number(qtyInput && qtyInput.value) || 1);
+          const estTotal = activeBuyProduct.price * qty;
+          if (unitLabel) unitLabel.textContent = rawUnit;
+          if (totalEl) totalEl.textContent = formatVND(estTotal);
+          document.querySelectorAll('[data-qty-preset]').forEach(btn => {
+            btn.classList.toggle('active', Number(btn.dataset.qtyPreset) === qty);
+          });
+          currentBuyMessage = `Chào vườn, mình muốn hỏi mua ${activeBuyProduct.name} (${formatVND(activeBuyProduct.price)}/${rawUnit}) — số lượng dự kiến: ${qty} ${rawUnit} (tạm tính ${formatVND(estTotal)}) ạ.`;
+        } else {
+          if (calcWrap) calcWrap.classList.add('hidden');
+          currentBuyMessage = 'Chào vườn, mình muốn hỏi mua bưởi Tuấn Sơn ạ.';
+        }
+        if (preview) preview.textContent = currentBuyMessage;
+      }
 
       function copyBuyMessage(silent) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1748,22 +2006,24 @@
           ta.remove();
         }
         if (!silent && typeof showToast === 'function') {
-          showToast('Đã sao chép tên sản phẩm — bạn dán vào Zalo/FB để gửi nhé!');
+          showToast('Đã sao chép tin nhắn — bạn dán vào Zalo/FB để gửi nhé!');
         }
       }
 
-      function openBuyContactModal(productId) {
-        const p = PRODUCTS.find(x => x.id === productId);
+      function openBuyContactModal(productId, bundleText) {
+        activeBundleText = bundleText || '';
+        activeBuyProduct = activeBundleText ? null : (PRODUCTS.find(x => x.id === productId) || null);
         const label = document.getElementById('buyContactProduct');
-        const preview = document.getElementById('buyContactMsgPreview');
-        if (p) {
-          if (label) label.textContent = `${p.name} • ${formatVND(p.price)}${getPriceUnitLabel(p)}`;
-          currentBuyMessage = `Chào vườn, mình muốn hỏi mua ${p.name} (${formatVND(p.price)}${getPriceUnitLabel(p)}) ạ.`;
+        const qtyInput = document.getElementById('buyQtyInput');
+        if (activeBundleText) {
+          if (label) label.textContent = activeBundleText;
+        } else if (activeBuyProduct) {
+          if (label) label.textContent = `${activeBuyProduct.name} • ${formatVND(activeBuyProduct.price)}${getPriceUnitLabel(activeBuyProduct)}`;
+          if (qtyInput) qtyInput.value = '5';
         } else {
           if (label) label.textContent = 'Bưởi Tuấn Sơn';
-          currentBuyMessage = 'Chào vườn, mình muốn hỏi mua bưởi Tuấn Sơn ạ.';
         }
-        if (preview) preview.textContent = currentBuyMessage;
+        updateBuyCalc();
         closeAllOverlays();
         backdrop.classList.add('open');
         if (buyContactModal) buyContactModal.classList.add('open');
@@ -1935,6 +2195,21 @@
         copyBuyMsgBtn.addEventListener('click', () => copyBuyMessage(false));
       }
 
+      const buyQtyInputEl = document.getElementById('buyQtyInput');
+      if (buyQtyInputEl) buyQtyInputEl.addEventListener('input', updateBuyCalc);
+
+      const preorderForm = document.getElementById('preorderForm');
+      if (preorderForm) {
+        preorderForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = (document.getElementById('preorderName').value || '').trim() || 'Khách hàng';
+          const phone = (document.getElementById('preorderPhone').value || '').trim();
+          if (!phone) return;
+          openBuyContactModal(null, `đăng ký nhận báo đợt cắt mới (Tên: ${name}, SĐT/Zalo: ${phone})`);
+          preorderForm.reset();
+        });
+      }
+
       document.querySelectorAll('[data-copy-buy-msg]').forEach((link) => {
         link.addEventListener('click', () => copyBuyMessage(false));
       });
@@ -1949,6 +2224,20 @@
           }
           const sec = document.getElementById('san-pham');
           if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+
+        const qtyPresetBtn = e.target.closest('[data-qty-preset]');
+        if (qtyPresetBtn) {
+          const input = document.getElementById('buyQtyInput');
+          if (input) input.value = qtyPresetBtn.dataset.qtyPreset;
+          updateBuyCalc();
+          return;
+        }
+
+        const bundleBtn = e.target.closest('[data-buy-bundle]');
+        if (bundleBtn) {
+          openBuyContactModal(null, bundleBtn.dataset.buyBundle);
           return;
         }
 
