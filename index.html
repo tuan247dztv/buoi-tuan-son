@@ -1866,55 +1866,7 @@
         else state.cart.push({ id: productId, qty });
         saveState();
         renderCart();
-        function renderCustomerFeedbackGallery(remoteItems) {
-        const container = document.getElementById('customerFeedbackGallery');
-        if (!container) return;
-        let items = Array.isArray(remoteItems) ? remoteItems : [];
-        if (!Array.isArray(remoteItems)) {
-          try {
-            const raw = localStorage.getItem('buoi_tuanson_feedback_v1');
-            if (raw) items = JSON.parse(raw);
-            if (!Array.isArray(items)) items = [];
-          } catch (_) {
-            items = [];
-          }
-        }
-        if (!items.length) {
-          container.innerHTML = `<div class="col-span-full clay-card p-6 text-center text-xs sm:text-sm" style="color: var(--text-muted);">Ảnh chụp khách nhận bưởi &amp; tin nhắn khen sẽ được nhà vườn cập nhật sớm tại đây. Bạn có thể xem thêm trên <a href="https://www.facebook.com/son.bui.60374" target="_blank" rel="noopener noreferrer" class="font-semibold underline" style="color: var(--accent);">Facebook Tuấn Sơn</a>.</div>`;
-          return;
-        }
-        container.innerHTML = items.map(item => `
-          <figure class="clay-card overflow-hidden cursor-pointer group m-0" data-zoom-fb="${item.id}">
-            <div class="aspect-square overflow-hidden">
-              <img src="${item.image}" alt="${escapeHTML(item.caption || 'Ảnh phản hồi khách hàng')}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
-            </div>
-            ${item.caption ? `<figcaption class="p-3 text-xs leading-snug" style="color: var(--text-secondary);">${escapeHTML(item.caption)}</figcaption>` : ''}
-          </figure>
-        `).join('');
-
-        container.querySelectorAll('[data-zoom-fb]').forEach(el => {
-          el.addEventListener('click', () => {
-            const found = items.find(x => x.id === el.dataset.zoomFb);
-            if (!found) return;
-            const lb = document.getElementById('photoLightbox');
-            document.getElementById('lightboxImg').src = found.image;
-            document.getElementById('lightboxCaption').textContent = found.caption || '';
-            if (lb) lb.classList.remove('hidden');
-          });
-        });
-      }
-
-      const closeLbBtn = document.getElementById('closeLightboxBtn');
-      const lbEl = document.getElementById('photoLightbox');
-      if (closeLbBtn && lbEl) {
-        closeLbBtn.addEventListener('click', () => lbEl.classList.add('hidden'));
-        lbEl.addEventListener('click', (e) => {
-          if (e.target === lbEl) lbEl.classList.add('hidden');
-        });
-      }
-
-      renderCustomerFeedbackGallery();
-      renderProducts();
+        renderProducts();
         showToast(`Đã thêm "${p.name}" vào giỏ hàng`);
       }
 
@@ -2586,6 +2538,54 @@
       bindTiltCards();
       if (window.lucide) window.lucide.createIcons();
       syncProductsFromSheet().then(populateReviewProductSelect);
+      function renderCustomerFeedbackGallery(remoteItems) {
+        const container = document.getElementById('customerFeedbackGallery');
+        if (!container) return;
+        let items = Array.isArray(remoteItems) ? remoteItems : [];
+        if (!Array.isArray(remoteItems)) {
+          try {
+            const raw = localStorage.getItem('buoi_tuanson_feedback_v1');
+            if (raw) items = JSON.parse(raw);
+            if (!Array.isArray(items)) items = [];
+          } catch (_) {
+            items = [];
+          }
+        }
+        if (!items.length) {
+          container.innerHTML = `<div class="col-span-full clay-card p-6 text-center text-xs sm:text-sm" style="color: var(--text-muted);">Ảnh chụp khách nhận bưởi &amp; tin nhắn khen sẽ được nhà vườn cập nhật sớm tại đây. Bạn có thể xem thêm trên <a href="https://www.facebook.com/son.bui.60374" target="_blank" rel="noopener noreferrer" class="font-semibold underline" style="color: var(--accent);">Facebook Tuấn Sơn</a>.</div>`;
+          return;
+        }
+        container.innerHTML = items.map(item => `
+          <figure class="clay-card overflow-hidden cursor-pointer group m-0" data-zoom-fb="${item.id}">
+            <div class="aspect-square overflow-hidden">
+              <img src="${item.image}" alt="${escapeHTML(item.caption || 'Ảnh phản hồi khách hàng')}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            </div>
+            ${item.caption ? `<figcaption class="p-3 text-xs leading-snug" style="color: var(--text-secondary);">${escapeHTML(item.caption)}</figcaption>` : ''}
+          </figure>
+        `).join('');
+
+        container.querySelectorAll('[data-zoom-fb]').forEach(el => {
+          el.addEventListener('click', () => {
+            const found = items.find(x => x.id === el.dataset.zoomFb);
+            if (!found) return;
+            const lb = document.getElementById('photoLightbox');
+            document.getElementById('lightboxImg').src = found.image;
+            document.getElementById('lightboxCaption').textContent = found.caption || '';
+            if (lb) lb.classList.remove('hidden');
+          });
+        });
+      }
+
+      const closeLbBtn = document.getElementById('closeLightboxBtn');
+      const lbEl = document.getElementById('photoLightbox');
+      if (closeLbBtn && lbEl) {
+        closeLbBtn.addEventListener('click', () => lbEl.classList.add('hidden'));
+        lbEl.addEventListener('click', (e) => {
+          if (e.target === lbEl) lbEl.classList.add('hidden');
+        });
+      }
+
+      renderCustomerFeedbackGallery();
       syncFeedbackFromSheet();
     })();
   </script>
