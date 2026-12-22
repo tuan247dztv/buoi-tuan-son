@@ -810,6 +810,40 @@
                   </button>
                 </div>
               </div>
+
+              <!-- Step 3: Free-text AI Advisor -->
+              <div class="space-y-2.5 pt-2 border-t" style="border-color: var(--border);">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="aiQuizInput" class="text-sm font-semibold flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-4 h-4" style="color: var(--accent);"></i>
+                    Hoặc hỏi trực tiếp trợ lý AI
+                  </label>
+                  <span class="text-[11px] font-medium" style="color: var(--text-muted);">Tự hiểu ngân sách &amp; nhu cầu</span>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input
+                    id="aiQuizInput"
+                    type="text"
+                    placeholder="VD: Mua biếu bố mẹ tầm 250k, thích ngọt thanh dễ bóc..."
+                    class="flex-1 px-4 py-2.5 rounded-2xl text-sm border outline-none transition focus:ring-2"
+                    style="background: var(--bg-surface); border-color: var(--border); color: var(--text-primary); --tw-ring-color: var(--accent-soft);"
+                  />
+                  <button
+                    type="button"
+                    id="aiQuizAskBtn"
+                    class="btn-3d btn-3d-primary px-5 py-2.5 text-sm whitespace-nowrap inline-flex items-center justify-center gap-1.5"
+                  >
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span id="aiQuizAskLabel">Hỏi AI tư vấn</span>
+                  </button>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" class="text-[11px] px-2.5 py-1 rounded-full border transition hover:opacity-80" style="background: var(--bg-surface); border-color: var(--border); color: var(--text-secondary);" data-ai-prompt="Mua biếu bố mẹ tầm 250k, thích ngọt thanh dễ bóc">Biếu bố mẹ ~250k</button>
+                  <button type="button" class="text-[11px] px-2.5 py-1 rounded-full border transition hover:opacity-80" style="background: var(--bg-surface); border-color: var(--border); color: var(--text-secondary);" data-ai-prompt="Mua ăn gia đình 1 tuần, thích tép đậm vị để được lâu">Ăn gia đình cả tuần</button>
+                  <button type="button" class="text-[11px] px-2.5 py-1 rounded-full border transition hover:opacity-80" style="background: var(--bg-surface); border-color: var(--border); color: var(--text-secondary);" data-ai-prompt="Lần đầu mua bưởi Tuấn Sơn, nên chọn loại nào dễ ăn nhất?">Ăn thử lần đầu</button>
+                </div>
+                <div id="aiQuizStatus" class="text-xs min-h-[1rem]" style="color: var(--text-muted);"></div>
+              </div>
             </div>
 
             <!-- Right Live Recommendation Card -->
@@ -1610,6 +1644,25 @@
         return 'background: var(--accent); color: #FFFFFF;';
       }
 
+      function getProductStock(p) {
+        if (!p || p.stock === null || p.stock === undefined || p.stock === '') return null;
+        const n = Number(p.stock);
+        return Number.isFinite(n) ? Math.max(0, Math.round(n)) : null;
+      }
+
+      function getStockBadgeHtml(p) {
+        const stock = getProductStock(p);
+        if (stock === null) return '';
+        const unitShort = getPriceUnitLabel(p).replace(/^\//, '') || 'kg';
+        if (stock === 0) {
+          return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background: rgba(184, 67, 85, 0.12); color: #B84355;">Hết hàng</span>`;
+        }
+        if (stock <= 5) {
+          return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background: rgba(217, 119, 6, 0.14); color: #B45309;">Sắp hết: còn ${stock} ${unitShort}</span>`;
+        }
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background: var(--accent-soft); color: var(--accent);">Còn ${stock} ${unitShort}</span>`;
+      }
+
       function renderProducts() {
         const allTab = document.querySelector('#categoryTabs [data-category="all"]');
         if (allTab) allTab.textContent = `Tất cả (${PRODUCTS.length})`;
@@ -1650,6 +1703,9 @@
         grid.innerHTML = list.map(p => {
           const isFav = state.favorites.includes(p.id);
           const inCart = state.cart.find(c => c.id === p.id);
+          const stockNum = getProductStock(p);
+          const isOutOfStock = stockNum === 0;
+          const stockBadgeHtml = getStockBadgeHtml(p);
           return `
             <article class="clay-card tilt-card flex flex-col overflow-hidden" data-tilt="true">
               <div class="specular-sheen"></div>
@@ -1670,6 +1726,7 @@
                 <div class="space-y-2">
                   <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-warm);">${p.categoryLabel} • ${p.unit}</div>
                   <h3 class="font-display font-bold text-lg leading-snug cursor-pointer hover:underline" data-open-detail="${p.id}">${p.name}</h3>
+                  ${stockBadgeHtml ? `<div>${stockBadgeHtml}</div>` : ''}
                   <p class="text-xs leading-relaxed" style="color: var(--text-muted);">${p.shortDesc}</p>
                 </div>
 
@@ -1680,9 +1737,9 @@
                   </div>
                   <div class="flex items-center gap-2">
                     <button type="button" data-open-detail="${p.id}" class="btn-ghost px-3 py-2 text-xs">Chi tiết</button>
-                    <button type="button" data-buy-contact="${p.id}" class="btn-3d btn-3d-primary px-3.5 py-2 text-xs">
-                      Mua hàng
-                    </button>
+                    ${isOutOfStock
+                      ? `<button type="button" disabled class="px-3.5 py-2 rounded-full text-xs font-semibold opacity-60 cursor-not-allowed border" style="background: var(--bg-subtle); border-color: var(--border); color: var(--text-muted);">Hết hàng</button>`
+                      : `<button type="button" data-buy-contact="${p.id}" class="btn-3d btn-3d-primary px-3.5 py-2 text-xs">Mua hàng</button>`}
                   </div>
                 </div>
               </div>
@@ -1696,60 +1753,164 @@
       /* ==================== POMELO TASTE FINDER ==================== */
       function computeQuizRecommendation() {
         const { occasion, taste } = state.quiz;
+        const list = Array.isArray(PRODUCTS) ? PRODUCTS : [];
+        if (!list.length) return { product: null, reason: '' };
+
+        const byId = (id) => list.find(p => p.id === id);
+        const byCat = (cat) => list.find(p => String(p.category || '').includes(cat));
+        const byHighestBrix = () => [...list].sort((a, b) => (Number(b.brix) || 0) - (Number(a.brix) || 0))[0];
+
         if (occasion === 'gift') {
+          const p = byId('hop-qua-dai-cat') || byCat('qua-bieu') || list[0];
+          const exact = p.id === 'hop-qua-dai-cat' || String(p.category || '').includes('qua-bieu');
           return {
-            product: PRODUCTS.find(p => p.id === 'hop-qua-dai-cat'),
-            reason: 'Thiết kế hộp mây tre lụa vàng sang trọng, tuyển 2 quả cuống lá tươi cực kỳ lịch sự khi biếu tặng.'
+            product: p,
+            reason: exact
+              ? 'Thiết kế hộp quà biếu sang trọng, tuyển quả đều đẹp cuống lá tươi cực kỳ lịch sự khi biếu tặng.'
+              : `Hiện vườn đang sẵn ${p.name} đẹp mã — bạn nhắn Zalo/FB để vườn tuyển cặp quả VIP đóng túi quà biếu nhé.`
           };
         }
         if (occasion === 'try') {
+          const p = byId('combo-3-vi') || byCat('qua-bieu') || list[0];
+          const exact = p.id === 'combo-3-vi';
           return {
-            product: PRODUCTS.find(p => p.id === 'combo-3-vi'),
-            reason: 'Cho bạn trải nghiệm đủ 3 dòng bưởi đặc sản của Tuấn Sơn (Diễn, Da Xanh, Năm Roi) với mức giá tiết kiệm.'
+            product: p,
+            reason: exact
+              ? 'Cho bạn trải nghiệm đủ 3 dòng bưởi đặc sản của Tuấn Sơn (Diễn, Da Xanh, Năm Roi) với mức giá tiết kiệm.'
+              : `Gợi ý ăn thử ngay ${p.name} (${formatVND(p.price)}${getPriceUnitLabel(p)}) — vừa cắt tươi tại vườn để bạn cảm nhận trọn vị.`
           };
         }
         if (taste === 'sweet-rich') {
+          const p = byId('thung-10-buoi-dien') || byCat('dien') || byHighestBrix() || list[0];
           return {
-            product: PRODUCTS.find(p => p.id === 'thung-10-buoi-dien'),
-            reason: 'Bưởi Diễn lão vườn ngọt đậm 13.5° Brix, mua thùng 10 quả tiết kiệm 40.000đ và bảo quản ăn dần suốt 2 tháng.'
+            product: p,
+            reason: `${p.name} độ ngọt ${Number(p.brix || 12.5).toFixed(1)}° Brix, tép đậm vị thơm nồng và bảo quản ăn dần rất tiện.`
           };
         }
         if (taste === 'crisp-pink') {
+          const p = byId('buoi-da-xanh') || byCat('da-xanh') || list[0];
           return {
-            product: PRODUCTS.find(p => p.id === 'buoi-da-xanh'),
-            reason: 'Bưởi Da Xanh ruột hồng ngọc mọng nước, tép giòn ráo tay và vị ngọt thanh không hề ngán.'
+            product: p,
+            reason: `${p.name} mọng nước, tép giòn ráo tay và vị ngọt thanh không hề ngán.`
           };
         }
+        const p = byId('buoi-nam-roi') || byCat('nam-roi') || list[0];
         return {
-          product: PRODUCTS.find(p => p.id === 'buoi-nam-roi'),
-          reason: 'Bưởi Năm Roi không hạt có vị chua ngọt dịu nhẹ rất thanh mát, dễ bóc cho cả gia đình.'
+          product: p,
+          reason: `${p.name} vị dịu nhẹ thanh mát, dễ bóc và hợp khẩu vị cả gia đình.`
         };
       }
 
-      function renderQuizResult() {
+      function renderQuizResult(aiOverride) {
         const container = document.getElementById('quizResultCard');
         if (!container) return;
-        const { product, reason } = computeQuizRecommendation();
-        if (!product) return;
+
+        let product = null;
+        let reason = '';
+        let suggestedQty = null;
+        let isAI = false;
+
+        if (aiOverride && Array.isArray(PRODUCTS) && PRODUCTS.length) {
+          product = PRODUCTS.find(p => p.id === aiOverride.productId) || PRODUCTS[0];
+          reason = String(aiOverride.reason || '').trim();
+          suggestedQty = Math.max(1, Math.round(Number(aiOverride.suggestedQty) || 5));
+          isAI = true;
+        } else {
+          const rec = computeQuizRecommendation();
+          product = rec.product;
+          reason = rec.reason;
+        }
+
+        if (!product) {
+          container.innerHTML = `<div class="text-xs text-center py-6" style="color: var(--text-muted);">Chưa có sản phẩm phù hợp để gợi ý.</div>`;
+          return;
+        }
+
+        const safeQtyAttr = suggestedQty ? `data-buy-qty="${suggestedQty}"` : '';
+        const unitLabel = getPriceUnitLabel(product);
+        const qtyBadge = suggestedQty
+          ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold" style="background: var(--accent-soft); color: var(--accent);">AI gợi ý: ${suggestedQty} ${unitLabel.replace(/^\//, '') || 'kg'} (~${formatVND(product.price * suggestedQty)})</div>`
+          : '';
 
         container.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">Gợi ý chuẩn gu cho bạn</span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono-num font-bold" style="background: var(--accent-warm-soft); color: var(--accent-warm);">Brix ${product.brix.toFixed(1)}°</span>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1" style="color: var(--accent);">
+              ${isAI ? '<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI gợi ý cho bạn' : 'Gợi ý chuẩn gu cho bạn'}
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono-num font-bold" style="background: var(--accent-warm-soft); color: var(--accent-warm);">Brix ${Number(product.brix || 12.5).toFixed(1)}°</span>
           </div>
           <div class="flex gap-3.5 items-center">
             <img src="${product.image}" alt="${product.name}" class="w-20 h-20 rounded-2xl object-cover shrink-0 border" style="border-color: var(--border);" />
             <div>
               <h3 class="font-display font-bold text-lg leading-snug">${product.name}</h3>
-              <div class="font-mono-num font-bold text-base mt-1" style="color: var(--accent);">${formatVND(product.price)} <span class="text-xs font-normal" style="color: var(--text-muted);">/ ${product.unit}</span></div>
+              <div class="font-mono-num font-bold text-base mt-1" style="color: var(--accent);">${formatVND(product.price)}${unitLabel}</div>
+              <div class="text-[11px]" style="color: var(--text-muted);">${product.unit || ''}</div>
+              ${getStockBadgeHtml(product) ? `<div class="mt-1">${getStockBadgeHtml(product)}</div>` : ''}
             </div>
           </div>
+          ${qtyBadge}
           <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${reason}</p>
           <div class="flex gap-2 pt-1">
-            <button type="button" data-add-cart="${product.id}" class="btn-3d btn-3d-primary flex-1 py-2.5 text-xs">+ Thêm ngay vào giỏ</button>
+            <button type="button" data-buy-contact="${product.id}" ${safeQtyAttr} class="btn-3d btn-3d-primary flex-1 py-2.5 text-xs">Mua hàng</button>
             <button type="button" data-open-detail="${product.id}" class="btn-ghost px-3.5 py-2.5 text-xs">Xem vị</button>
           </div>
         `;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      async function askAIAdvisor() {
+        const inputEl = document.getElementById('aiQuizInput');
+        const btnEl = document.getElementById('aiQuizAskBtn');
+        const labelEl = document.getElementById('aiQuizAskLabel');
+        const statusEl = document.getElementById('aiQuizStatus');
+        const question = (inputEl && inputEl.value || '').trim();
+
+        const occasionMap = { family: 'Ăn gia đình', gift: 'Biếu tặng đối tác', try: 'Ăn thử lần đầu' };
+        const tasteMap = { 'sweet-rich': 'Ngọt đậm, thơm nồng', 'crisp-pink': 'Ngọt thanh, giòn mọng', 'mild-sour': 'Chua ngọt dịu nhẹ' };
+        const occasion = occasionMap[state.quiz.occasion] || state.quiz.occasion;
+        const taste = tasteMap[state.quiz.taste] || state.quiz.taste;
+
+        if (!btnEl || !statusEl) return;
+        btnEl.disabled = true;
+        if (labelEl) labelEl.textContent = 'Đang hỏi AI...';
+        statusEl.style.color = 'var(--accent)';
+        statusEl.textContent = 'Trợ lý AI đang phân tích sản phẩm phù hợp nhất cho bạn...';
+
+        try {
+          if (typeof SHEET_API_URL !== 'string' || !SHEET_API_URL) {
+            throw new Error('Chưa kết nối API');
+          }
+          const res = await fetch(SHEET_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'askAI',
+              question,
+              occasion,
+              taste
+            })
+          });
+          const data = await res.json();
+          if (data && data.ok && data.ai) {
+            renderQuizResult(data.ai);
+            statusEl.style.color = 'var(--accent)';
+            statusEl.textContent = 'AI đã chọn sản phẩm phù hợp nhất từ kho thực tế của vườn.';
+          } else {
+            throw new Error((data && data.error) || 'AI tạm thời chưa sẵn sàng');
+          }
+        } catch (err) {
+          renderQuizResult();
+          statusEl.style.color = 'var(--text-muted)';
+          const msg = String(err && err.message || '');
+          if (msg.includes('GEMINI_API_KEY')) {
+            statusEl.textContent = 'Chưa gắn GEMINI_API_KEY trong Code.gs — đang dùng gợi ý thông minh có sẵn.';
+          } else {
+            statusEl.textContent = 'AI đang bận hoặc chưa phản hồi — đang hiển thị gợi ý phù hợp nhất có sẵn.';
+          }
+        } finally {
+          btnEl.disabled = false;
+          if (labelEl) labelEl.textContent = 'Hỏi AI tư vấn';
+        }
       }
 
       /* ==================== CART CALCULATIONS & RENDER ==================== */
@@ -1938,9 +2099,14 @@
         if (activeBuyProduct) {
           if (calcWrap) calcWrap.classList.remove('hidden');
           const rawUnit = getPriceUnitLabel(activeBuyProduct).replace(/^\//, '') || 'kg';
-          const qty = Math.max(1, Number(qtyInput && qtyInput.value) || 1);
+          const stockNum = getProductStock(activeBuyProduct);
+          let qty = Math.max(1, Number(qtyInput && qtyInput.value) || 1);
+          if (stockNum !== null && stockNum > 0 && qty > stockNum) {
+            qty = stockNum;
+            if (qtyInput) qtyInput.value = String(stockNum);
+          }
           const estTotal = activeBuyProduct.price * qty;
-          if (unitLabel) unitLabel.textContent = rawUnit;
+          if (unitLabel) unitLabel.textContent = stockNum !== null && stockNum > 0 ? `${rawUnit} (còn ${stockNum})` : rawUnit;
           if (totalEl) totalEl.textContent = formatVND(estTotal);
           document.querySelectorAll('[data-qty-preset]').forEach(btn => {
             btn.classList.toggle('active', Number(btn.dataset.qtyPreset) === qty);
@@ -1971,7 +2137,7 @@
         }
       }
 
-      function openBuyContactModal(productId, bundleText) {
+      function openBuyContactModal(productId, bundleText, presetQty) {
         activeBundleText = bundleText || '';
         activeBuyProduct = activeBundleText ? null : (PRODUCTS.find(x => x.id === productId) || null);
         const label = document.getElementById('buyContactProduct');
@@ -1980,7 +2146,8 @@
           if (label) label.textContent = activeBundleText;
         } else if (activeBuyProduct) {
           if (label) label.textContent = `${activeBuyProduct.name} • ${formatVND(activeBuyProduct.price)}${getPriceUnitLabel(activeBuyProduct)}`;
-          if (qtyInput) qtyInput.value = '5';
+          const qtyVal = Number(presetQty);
+          if (qtyInput) qtyInput.value = String(qtyVal > 0 ? Math.round(qtyVal) : 5);
         } else {
           if (label) label.textContent = 'Bưởi Tuấn Sơn';
         }
@@ -2028,10 +2195,11 @@
                 <button type="button" id="closeDetailBtn" class="w-8 h-8 rounded-full flex items-center justify-center border cursor-pointer shrink-0" style="background: var(--bg-page); border-color: var(--border); color: var(--text-primary);" aria-label="Đóng">✕</button>
               </div>
 
-              <div class="flex items-baseline gap-2.5">
+              <div class="flex flex-wrap items-center gap-2.5">
                 <span class="font-mono-num font-bold text-2xl whitespace-nowrap" style="color: var(--accent);">${formatVND(p.price)}<span class="text-sm font-semibold opacity-80">${getPriceUnitLabel(p)}</span></span>
                 <span class="font-mono-num text-sm line-through whitespace-nowrap" style="color: var(--text-muted);">${formatVND(p.originalPrice)}${getPriceUnitLabel(p)}</span>
                 <span class="text-xs" style="color: var(--text-muted);">/ ${p.unit}</span>
+                ${getStockBadgeHtml(p)}
               </div>
 
               <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">${p.fullDesc}</p>
@@ -2048,7 +2216,9 @@
               </div>
 
               <div class="flex gap-2.5 pt-1">
-                <button type="button" data-modal-buy="${p.id}" class="btn-3d btn-3d-primary flex-1 py-3 text-sm">Mua hàng</button>
+                ${getProductStock(p) === 0
+                  ? `<button type="button" disabled class="flex-1 py-3 rounded-full text-sm font-semibold opacity-60 cursor-not-allowed border" style="background: var(--bg-subtle); border-color: var(--border); color: var(--text-muted);">Tạm hết hàng</button>`
+                  : `<button type="button" data-modal-buy="${p.id}" class="btn-3d btn-3d-primary flex-1 py-3 text-sm">Mua hàng</button>`}
               </div>
             </div>
           </div>
@@ -2204,7 +2374,15 @@
 
         const buyContactBtn = e.target.closest('[data-buy-contact]');
         if (buyContactBtn) {
-          openBuyContactModal(buyContactBtn.dataset.buyContact);
+          openBuyContactModal(buyContactBtn.dataset.buyContact, '', buyContactBtn.dataset.buyQty);
+          return;
+        }
+
+        const aiPromptBtn = e.target.closest('[data-ai-prompt]');
+        if (aiPromptBtn) {
+          const inp = document.getElementById('aiQuizInput');
+          if (inp) inp.value = aiPromptBtn.dataset.aiPrompt;
+          askAIAdvisor();
           return;
         }
 
@@ -2251,6 +2429,8 @@
           const grp = quizBtn.dataset.quizGroup;
           state.quiz[grp] = quizBtn.dataset.value;
           document.querySelectorAll(`[data-quiz-group="${grp}"]`).forEach(b => b.classList.toggle('selected', b === quizBtn));
+          const statusEl = document.getElementById('aiQuizStatus');
+          if (statusEl) statusEl.textContent = '';
           renderQuizResult();
           return;
         }
@@ -2262,6 +2442,19 @@
           copyText(code, `Đã sao chép mã ${code}`);
         }
       });
+
+      /* AI Quiz Advisor Events */
+      const aiQuizAskBtn = document.getElementById('aiQuizAskBtn');
+      if (aiQuizAskBtn) aiQuizAskBtn.addEventListener('click', askAIAdvisor);
+      const aiQuizInput = document.getElementById('aiQuizInput');
+      if (aiQuizInput) {
+        aiQuizInput.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter') {
+            ev.preventDefault();
+            askAIAdvisor();
+          }
+        });
+      }
 
       /* Promo Code */
       document.getElementById('applyPromoBtn').addEventListener('click', () => {
