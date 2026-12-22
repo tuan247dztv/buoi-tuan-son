@@ -1859,16 +1859,18 @@
         else state.cart.push({ id: productId, qty });
         saveState();
         renderCart();
-        function renderCustomerFeedbackGallery() {
+        function renderCustomerFeedbackGallery(remoteItems) {
         const container = document.getElementById('customerFeedbackGallery');
         if (!container) return;
-        let items = [];
-        try {
-          const raw = localStorage.getItem('buoi_tuanson_feedback_v1');
-          if (raw) items = JSON.parse(raw);
-          if (!Array.isArray(items)) items = [];
-        } catch (_) {
-          items = [];
+        let items = Array.isArray(remoteItems) ? remoteItems : [];
+        if (!Array.isArray(remoteItems)) {
+          try {
+            const raw = localStorage.getItem('buoi_tuanson_feedback_v1');
+            if (raw) items = JSON.parse(raw);
+            if (!Array.isArray(items)) items = [];
+          } catch (_) {
+            items = [];
+          }
         }
         if (!items.length) {
           container.innerHTML = `<div class="col-span-full clay-card p-6 text-center text-xs sm:text-sm" style="color: var(--text-muted);">Ảnh chụp khách nhận bưởi &amp; tin nhắn khen sẽ được nhà vườn cập nhật sớm tại đây. Bạn có thể xem thêm trên <a href="https://www.facebook.com/son.bui.60374" target="_blank" rel="noopener noreferrer" class="font-semibold underline" style="color: var(--accent);">Facebook Tuấn Sơn</a>.</div>`;
@@ -2433,6 +2435,20 @@
         }
       }
 
+      async function syncFeedbackFromSheet() {
+        if (!SHEET_API_URL) return;
+        try {
+          const res = await fetch(SHEET_API_URL + '?action=getFeedback', { method: 'GET' });
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.feedback)) {
+            try { localStorage.setItem('buoi_tuanson_feedback_v1', JSON.stringify(data.feedback)); } catch (_) {}
+            renderCustomerFeedbackGallery(data.feedback);
+          }
+        } catch (_) {
+          // Chưa cập nhật Apps Script getFeedback thì dùng localStorage
+        }
+      }
+
       async function pushOrderToSheet(order) {
         if (!SHEET_API_URL) return;
         try {
@@ -2563,6 +2579,7 @@
       bindTiltCards();
       if (window.lucide) window.lucide.createIcons();
       syncProductsFromSheet().then(populateReviewProductSelect);
+      syncFeedbackFromSheet();
     })();
   </script>
 </body>
