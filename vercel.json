@@ -1,0 +1,180 @@
+{
+  "rewrites": [
+    {
+      "source": "/assets/favicon.png",
+      "destination": "/favicon.png"
+    },
+    {
+      "source": "/assets/fonts/f0.woff2",
+      "destination": "/f0.woff2"
+    },
+    {
+      "source": "/assets/fonts/f1.woff2",
+      "destination": "/f1.woff2"
+    },
+    {
+      "source": "/assets/fonts/f2.woff2",
+      "destination": "/f2.woff2"
+    },
+    {
+      "source": "/assets/fonts/f3.woff2",
+      "destination": "/f3.woff2"
+    },
+    {
+      "source": "/assets/fonts/f4.woff2",
+      "destination": "/f4.woff2"
+    },
+    {
+      "source": "/assets/fonts/f5.woff2",
+      "destination": "/f5.woff2"
+    },
+    {
+      "source": "/assets/fonts/f6.woff2",
+      "destination": "/f6.woff2"
+    },
+    {
+      "source": "/assets/img/gio-buoi-nho.webp",
+      "destination": "/gio-buoi-nho.webp"
+    },
+    {
+      "source": "/assets/img/gio-buoi.webp",
+      "destination": "/gio-buoi.webp"
+    },
+    {
+      "source": "/assets/img/hai-buoi.webp",
+      "destination": "/hai-buoi.webp"
+    },
+    {
+      "source": "/assets/img/he.webp",
+      "destination": "/he.webp"
+    },
+    {
+      "source": "/assets/img/hoa.webp",
+      "destination": "/hoa.webp"
+    },
+    {
+      "source": "/assets/img/mua.webp",
+      "destination": "/mua.webp"
+    },
+    {
+      "source": "/assets/img/nam.webp",
+      "destination": "/nam.webp"
+    },
+    {
+      "source": "/assets/img/noel.webp",
+      "destination": "/noel.webp"
+    },
+    {
+      "source": "/assets/img/phunu.webp",
+      "destination": "/phunu.webp"
+    },
+    {
+      "source": "/assets/img/pic1.jpeg",
+      "destination": "/pic1.jpeg"
+    },
+    {
+      "source": "/assets/img/pic3.jpeg",
+      "destination": "/pic3.jpeg"
+    },
+    {
+      "source": "/assets/img/pic4.jpeg",
+      "destination": "/pic4.jpeg"
+    },
+    {
+      "source": "/assets/img/pic5.jpeg",
+      "destination": "/pic5.jpeg"
+    },
+    {
+      "source": "/assets/img/pic6.jpeg",
+      "destination": "/pic6.jpeg"
+    },
+    {
+      "source": "/assets/img/qua.webp",
+      "destination": "/qua.webp"
+    },
+    {
+      "source": "/assets/img/tet.webp",
+      "destination": "/tet.webp"
+    },
+    {
+      "source": "/assets/img/thu.webp",
+      "destination": "/thu.webp"
+    },
+    {
+      "source": "/assets/img/ve-0.webp",
+      "destination": "/ve-0.webp"
+    },
+    {
+      "source": "/assets/img/ve-1.webp",
+      "destination": "/ve-1.webp"
+    },
+    {
+      "source": "/assets/img/ve-2.webp",
+      "destination": "/ve-2.webp"
+    },
+    {
+      "source": "/assets/img/ve-3.webp",
+      "destination": "/ve-3.webp"
+    },
+    {
+      "source": "/assets/img/vuon.webp",
+      "destination": "/vuon.webp"
+    },
+    {
+      "source": "/assets/me-giay.svg",
+      "destination": "/me-giay.svg"
+    },
+    {
+      "source": "/assets/qr-truy-xuat.png",
+      "destination": "/qr-truy-xuat.png"
+    },
+    {
+      "source": "/assets/thumbs/gio-buoi.webp",
+      "destination": "/gio-buoi%20%281%29.webp"
+    },
+    {
+      "source": "/assets/thumbs/hai-buoi.webp",
+      "destination": "/hai-buoi%20%282%29.webp"
+    },
+    {
+      "source": "/assets/thumbs/he.webp",
+      "destination": "/he%20%283%29.webp"
+    },
+    {
+      "source": "/assets/thumbs/hoa.webp",
+      "destination": "/hoa%20%284%29.webp"
+    },
+    {
+      "source": "/assets/thumbs/mua.webp",
+      "destination": "/mua%20%285%29.webp"
+    },
+    {
+      "source": "/assets/thumbs/nam.webp",
+      "destination": "/nam%20%286%29.webp"
+    },
+    {
+      "source": "/assets/thumbs/noel.webp",
+      "destination": "/noel%20%287%29.webp"
+    },
+    {
+      "source": "/assets/thumbs/phunu.webp",
+      "destination": "/phunu%20%288%29.webp"
+    },
+    {
+      "source": "/assets/thumbs/qua.webp",
+      "destination": "/qua%20%289%29.webp"
+    },
+    {
+      "source": "/assets/thumbs/tet.webp",
+      "destination": "/tet%20%2810%29.webp"
+    },
+    {
+      "source": "/assets/thumbs/thu.webp",
+      "destination": "/thu%20%2811%29.webp"
+    },
+    {
+      "source": "/assets/thumbs/vuon.webp",
+      "destination": "/vuon%20%2812%29.webp"
+    }
+  ]
+}
