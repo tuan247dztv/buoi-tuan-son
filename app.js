@@ -16,7 +16,7 @@ const CONFIG = Object.freeze({
   poster: 'assets/img/pic1.jpeg',
   captions: '', // Tệp WebVTT nếu có
 });
-const stateKey = 'tuanSon_inquiry_v2';
+const stateKey = 'tuanSon_catalog_v1';
 const productKey = 'buoi_tuanson_products_v1';
 const pendingKey = 'ts_pending_reviews_v1';
 const approvedKey = 'ts_public_reviews_v1';
@@ -39,14 +39,14 @@ const DEFAULT_PRODUCTS = [
     badge: 'Mới thu hoạch',
     badgeTone: 'green',
     image: 'assets/img/pic1.jpeg',
-    shortDesc: 'đỏ ngon ngọt đậm vị',
-    fullDesc: 'đỏ ngon ngọt đậm vị',
+    shortDesc: 'Bưởi đỏ Tân Lạc có múi đỏ hồng, tép mọng nước và hương thơm dịu.',
+    fullDesc: 'Bưởi đỏ Tân Lạc có múi đỏ hồng, tép mọng nước và hương thơm dịu.',
     storage: 'Bảo quản nơi khô thoáng mát từ 15 – 25 ngày.',
     profile: { sweet: 90, juicy: 90, aroma: 88, crisp: 92 },
   },
   {
     id: 'buoi-dien-lao',
-    name: 'Bưởi Diễn Đặc Sản Lão Vườn',
+    name: 'Bưởi Diễn lão vườn',
     category: 'dien',
     categoryLabel: 'Bưởi Diễn',
     price: 45000,
@@ -56,7 +56,7 @@ const DEFAULT_PRODUCTS = [
     badge: 'Ngọt đậm nhất',
     badgeTone: 'warm',
     image: 'assets/img/pic3.jpeg',
-    shortDesc: 'Tép vàng óng ráo tay, hương thơm dịu đặc trưng, để càng héo càng ngọt sâu.',
+    shortDesc: 'Tép vàng óng, ráo tay, hương thơm dịu đặc trưng của bưởi Diễn.',
     fullDesc:
       'Thu hái từ những gốc bưởi Diễn lão trên 15 năm tuổi tại vườn Tuấn Sơn. Vỏ mỏng vàng ươm, múi ráo không nát, vị ngọt đậm đà chuẩn vị Hà Thành.',
     storage: 'Để nơi khô thoáng tự nhiên được 45 – 60 ngày, càng xuống nước càng ngọt.',
@@ -64,7 +64,7 @@ const DEFAULT_PRODUCTS = [
   },
   {
     id: 'buoi-da-xanh',
-    name: 'Bưởi Da Xanh Ruột Hồng Tuyển Chọn',
+    name: 'Bưởi Da Xanh ruột hồng',
     category: 'da-xanh',
     categoryLabel: 'Da Xanh',
     price: 68000,
@@ -74,7 +74,7 @@ const DEFAULT_PRODUCTS = [
     badge: 'Bán chạy #1',
     badgeTone: 'ruby',
     image: 'assets/img/pic4.jpeg',
-    shortDesc: 'Tép hồng ngọc mọng nước, giòn ngọt thanh mát, không hạt, cực kỳ dễ tách múi.',
+    shortDesc: 'Tép hồng ngọc mọng nước, không hạt, dễ tách múi.',
     fullDesc:
       'Bưởi Da Xanh loại 1 nặng tay, da xanh mướt ánh vàng nhẹ khi chín tới. Tép hồng ngọc đều đẹp, vị ngọt thanh giòn sần sật rất nịnh miệng.',
     storage: 'Ngon nhất khi ăn trong 10 – 14 ngày ở nhiệt độ phòng hoặc ngăn mát tủ lạnh.',
@@ -100,7 +100,7 @@ const DEFAULT_PRODUCTS = [
   },
   {
     id: 'hop-qua-dai-cat',
-    name: 'Hộp Quà Biếu Tuấn Sơn (Cặp Đại Cát)',
+    name: 'Hộp quà Đại Cát',
     category: 'qua-bieu',
     categoryLabel: 'Quà biếu',
     price: 265000,
@@ -113,7 +113,7 @@ const DEFAULT_PRODUCTS = [
     shortDesc:
       'Hộp mây tre đan thủ công lót giấy rơm, thắt ruy băng lụa vàng cùng 2 quả tuyển VIP có cuống lá tươi.',
     fullDesc:
-      'Thiết kế riêng cho dịp lễ Tết, thăm hỏi đối tác và gia đình. Gồm 2 quả bưởi loại tuyển thượng hạng nguyên cuống lá xanh mướt, kèm túi xách và thiệp viết tay.',
+      'Hộp gồm hai quả bưởi còn cuống lá, lót giấy rơm và thắt nơ lụa. Một tấm thiệp viết tay để bạn gửi lời chúc riêng đến người nhận.',
     storage: 'Trưng bày sang trọng từ 15 – 30 ngày, giữ nguyên hương thơm tinh dầu tự nhiên.',
     profile: { sweet: 92, juicy: 92, aroma: 95, crisp: 94 },
   },
@@ -147,7 +147,7 @@ const DEFAULT_PRODUCTS = [
     badge: 'Trải nghiệm trọn vị',
     badgeTone: 'ruby',
     image: 'assets/img/pic1.jpeg',
-    shortDesc: 'Thưởng thức trọn vẹn 3 dòng bưởi đặc sản ngon nhất của vườn Tuấn Sơn trong một lần đặt.',
+    shortDesc: 'Thưởng thức trọn vẹn 3 dòng bưởi đặc sản ngon nhất của vườn Tuấn Sơn trong một hộp.',
     fullDesc:
       'Gồm 1 Bưởi Diễn lão ngọt đậm, 1 Bưởi Da Xanh ruột hồng giòn ngọt và 1 Bưởi Năm Roi không hạt thanh mát — lý tưởng cho khách lần đầu trải nghiệm.',
     storage: 'Gợi ý ăn Năm Roi trước, sau đó đến Da Xanh và để Bưởi Diễn xuống nước ăn sau cùng.',
@@ -380,14 +380,10 @@ document.querySelectorAll('[data-i]').forEach((el) => (el.outerHTML = icon(el.da
 const dialog = $('#modal');
 const listOf = (value) => (Array.isArray(value) ? value : []);
 const previous = read('buoi_tuanson_state_v1', null);
-const saved = read(stateKey, null);
+const saved = read(stateKey, null) ?? read('tuanSon_inquiry_v2', null);
 const state = {
   theme: (saved?.theme ?? previous?.theme) === 'dark' ? 'dark' : 'light',
   favorites: listOf(saved?.favorites ?? previous?.favorites).filter((v) => typeof v === 'string'),
-  selected: listOf(saved?.selected).filter(
-    (c) => c?.id && typeof c.name === 'string' && Number.isInteger(c.qty) && c.qty > 0,
-  ),
-  use: saved?.use === 'Biếu tặng' ? 'Biếu tặng' : 'Ăn gia đình',
 };
 document.documentElement.classList.toggle('dark', state.theme === 'dark');
 document.querySelectorAll('[data-channel]').forEach((a) => (a.href = linkFor[a.dataset.channel]));
@@ -431,7 +427,7 @@ dialog.onclose = () => {
       : [...document.querySelectorAll('#products [data-act]')].find(
           (el) => el.dataset.id === modalTrigger?.dataset.id && el.dataset.act === modalTrigger?.dataset.act,
         );
-  (source || $('.shortlist'))?.focus({ preventScroll: true });
+  (source || $('.gardenLink'))?.focus({ preventScroll: true });
 };
 // Native modal dialogs make the background inert. Keep Tab cycling within each dialog.
 document.querySelectorAll('dialog').forEach((box) =>
@@ -483,11 +479,11 @@ function setScene(scene, animate = true) {
   const before = banner.dataset.scene;
   banner.dataset.scene = scene;
   const harvest = scene === 'harvest';
-  $('.intro .script').textContent = harvest ? 'Một ngày hái bưởi' : 'Ngọt lành từng múi';
+  $('.intro .script').textContent = harvest ? 'Một ngày hái bưởi' : 'Từ vườn đến nhà';
   $('.intro p').textContent = harvest ? harvestCopy : orchardCopy;
   const link = $('.ctas a');
   link.href = harvest ? '#cau-chuyen' : '#san-pham';
-  link.innerHTML = harvest ? icon('trees') + 'Ghé nhà vườn' : icon('shopping-basket') + 'Chọn bưởi ngay';
+  link.innerHTML = harvest ? icon('trees') + 'Ghé nhà vườn' : icon('shopping-basket') + 'Xem các loại bưởi';
   sceneButtons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === scene));
   if (animate && before !== scene && effectsOn && banner.animate) {
     $('.photo').animate(
@@ -647,8 +643,10 @@ function navUpdate() {
 window.addEventListener('scroll', navUpdate, { passive: true });
 navUpdate();
 
-// API công khai. Không gửi dữ liệu người mua hoặc nội dung danh sách hỏi giá.
+// Không gửi thông tin giao dịch. Chỉ nhận đánh giá và yêu cầu tư vấn.
 async function api(action, body) {
+  const allowed = body ? ['askAI','addReview'] : ['getProducts','getReviews','getFeedback'];
+  if (!allowed.includes(action)) throw Error('Unsupported API action');
   const review = ['getReviews', 'addReview'].includes(action);
   const url = (review && CONFIG.reviewsUrl) || CONFIG.apiUrl;
   if (!url || navigator.onLine === false) throw Error('Offline');
@@ -680,7 +678,6 @@ let products = [],
   favOnly = false,
   syncing = false;
 const find = (id) => products.find((p) => p.id === id);
-const chosen = (id) => state.selected.find((c) => c.id === id);
 const imageSrc = (s, alt = 'assets/img/pic1.jpeg') => {
   const url = String(s || '')
     .trim()
@@ -735,31 +732,14 @@ function loadCatalog(rows, live = false) {
       catalog.set(p.id, normalize(p, true));
   }
   products = [...catalog.values()];
-  // Một lựa chọn từ danh mục dự phòng có thể có ID khác khi Sheet vừa tải xong.
-  for (const item of [...state.selected]) {
-    if (find(item.id)) continue;
-    const match = products.find((p) => norm(p.name) === norm(item.name) && unit(p) === item.priceUnit);
-    if (!match) continue;
-    const other = chosen(match.id);
-    if (other) {
-      other.qty = amount(other.qty + item.qty);
-      state.selected = state.selected.filter((c) => c !== item);
-    } else item.id = match.id;
-    save(stateKey, state);
-  }
   render();
-  if (dialog.open && $('#askLines')) refreshList();
   if (dialog.open && $('#tastePair'))
     comparison(...[...dialog.querySelectorAll('#tastePair select')].map((select) => select.value));
 }
-const price = (p) =>
-  p.price
-    ? `<div class="price">${money(p.price)}<small> / ${esc(unit(p))}</small>${p.reference ? '<small class="ref">Giá tham khảo</small>' : +p.originalPrice > p.price ? '<del>' + money(p.originalPrice) + '</del>' : ''}</div>`
-    : '<div class="price">Hỏi giá</div>';
+const price = p => p.price
+  ? `<div class="price">${money(p.price)}<small> / ${esc(unit(p))}</small><small class="ref">Giá tham khảo</small></div>`
+  : '<div class="price">Liên hệ vườn</div>';
 function badges() {
-  const count = state.selected.length;
-  $('#count').textContent = count;
-  $('.shortlist').setAttribute('aria-label', 'Danh sách hỏi mua, ' + count + ' sản phẩm');
   $('#favs').hidden = !state.favorites.length;
   $('#favs').textContent = state.favorites.length;
 }
@@ -825,7 +805,7 @@ function render() {
    <button class="round like ${liked ? 'liked' : ''}" data-act="like" data-id="${id}" aria-pressed="${liked}" aria-label="Yêu thích ${esc(p.name)}">${icon('heart')}</button>
    <div class="info"><h3><button data-act="detail" data-id="${id}">${esc(p.name)}</button></h3><p>${esc(desc(p))}</p>
    <div class="tasteLinks"><button class="viewDetail" data-act="detail" data-id="${id}" aria-label="${view} của ${esc(p.name)}">${icon('citrus')}${summary}${view}</button>${compare}</div>
-   <div class="row">${price(p)}${!stock(p) ? btn('notify', 'Báo khi có hàng', 'bell', '', p.id) : btn('quick', chosen(p.id) ? 'Đã chọn' : 'Chọn nhanh', chosen(p.id) ? 'check' : 'plus', '', p.id)}</div></div>
+   <div class="row">${price(p)}${btn('garden','Liên hệ','message-circle')}</div></div>
   </article>`;
       })
       .join('') || '<div class="empty">Không có sản phẩm phù hợp.' + btn('reset', 'Xem tất cả') + '</div>';
@@ -908,7 +888,7 @@ function comparison(startId, secondId) {
          <h3>${esc(p.name)}</h3>
          ${flavorCard(p, true)}
          ${price(p)}
-         ${!stock(p) ? btn('notify', 'Báo khi có hàng', 'bell', '', p.id) : btn('take', 'Hỏi mua', 'message-circle', '', p.id)}`;
+         ${btn('garden','Liên hệ','message-circle')}`;
     });
   }
   cols.forEach((col, i) => {
@@ -923,12 +903,8 @@ function comparison(startId, secondId) {
   draw();
 }
 
-function qty(p, n) {
-  return `<div class="qty" role="group" aria-label="Số lượng ${esc(p.name)}">${circle('minus', 'minus', 'Giảm số lượng', p.id)}<input inputmode="numeric" type="number" min="1" max="999" step="1" value="${n}" aria-label="Số ${esc(unit(p))} muốn hỏi" data-amount="${esc(p.id)}">${circle('plus', 'plus', 'Tăng số lượng', p.id)}</div>`;
-}
-const amount = (n) => Math.min(999, Math.max(1, Math.floor(Number(n) || 1)));
-function detail(p) {
-  const n = chosen(p.id)?.qty || 1;
+function detail(p, showFlavor = false) {
+  const flavor = flavorCard(p);
   show(
     p.name,
     `<div class="productDetail">
@@ -942,14 +918,9 @@ function detail(p) {
   <div class="stack description">
     <div class="row">${price(p)}<small>${esc(p.unit)}</small></div>
  ${!p.reference && Number.isFinite(stock(p)) ? '<small>' + (stock(p) ? 'Còn ' + stock(p) + ' ' + esc(unit(p)) : 'Tạm hết hàng') + '</small>' : ''}
- <p>${esc(p.fullDesc || desc(p))}</p>${flavorCard(p)}
- ${
-   stock(p)
-     ? `<div class="row"><span>Số lượng (${esc(unit(p))})</span>${qty(p, n)}</div>
- <p class="muted" id="detailTotal" aria-live="polite"></p>
- ${btn('quick', 'Chọn & nhắn hỏi mua', 'message-circle', '', p.id)}`
-     : btn('notify', 'Báo khi có hàng', 'bell', '', p.id)
- }
+ <p>${esc(p.fullDesc || desc(p))}</p>${flavor ? `<details class="flavorDetails" ${showFlavor ? 'open' : ''}><summary>Hương vị của bưởi</summary>${flavor}</details>` : ''}
+ <p class="muted">Thông tin có thể thay đổi theo lứa hái. Bạn có thể hỏi trực tiếp nhà vườn về mùa thu hoạch.</p>
+ ${btn('garden','Liên hệ nhà vườn','message-circle')}
  </div></div>`,
   );
   const lens = $('#fruitLens');
@@ -985,272 +956,26 @@ function detail(p) {
       : icon('search') + 'Xem cận cảnh';
   };
 
-  if (stock(p)) updateDetail();
 }
-function updateDetail() {
-  const input = dialog.querySelector('[data-amount]'),
-    p = find(input.dataset.amount);
-  const n = amount(input.value);
-  $('#detailTotal').textContent =
-    (p?.price ? 'Tạm tính ' + money(n * p.price) + ' · Chưa gồm phí ship.' : 'Nhắn vườn để hỏi giá.') +
-    (p && n > stock(p) ? ' Số lượng vượt tồn kho, vui lòng hỏi thêm ngày cắt.' : '');
+function garden() {
+  show('Liên hệ nhà vườn', `
+    <div class="gardenBanner"><strong>Bưởi Tuấn Sơn</strong><span>${icon('map-pin')} Tân Lạc, Phú Thọ</span></div>
+    <p>Bạn muốn hỏi về lứa bưởi mới hay hẹn ngày ghé vườn?</p>
+    <div class="gardenChannels">
+      <a class="btn" href="${esc(linkFor.phone)}">${icon('phone')} Gọi ${esc(phoneText)}</a>
+      <a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(linkFor.zalo)}">${icon('message-circle')} Nhắn Zalo</a>
+      <a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(linkFor.facebook)}">${icon('message-circle')} Facebook Tuấn Sơn</a>
+      <a class="btn outline" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/AmFgXcWgfctCSGMb9">${icon('map-pin')} Xem đường đến vườn</a>
+    </div>
+    <p class="muted">Bạn sẽ chuyển sang ứng dụng đã chọn. Trang không tạo đơn hoặc gửi tin nhắn thay bạn.</p>`);
 }
-function pick(p, n, use) {
-  if (!stock(p)) return notifyStock(p);
-  const entry = { id: p.id, qty: amount(n), name: p.name, price: p.price, priceUnit: unit(p) };
-  const current = chosen(p.id);
-  if (current) Object.assign(current, entry);
-  else state.selected.push(entry);
-  if (use) state.use = use;
-  else if (state.selected.length === 1 && !current)
-    state.use = group(p) === 'gift' ? 'Biếu tặng' : 'Ăn gia đình';
-  persist();
-  openList();
-  render();
-}
-function rowsForInquiry() {
-  return state.selected.map((c) => {
-    const current = find(c.id);
-    const p = current || { ...c, reference: true, price: 0, image: 'assets/img/pic1.jpeg' };
-    const mismatch = c.priceUnit !== unit(p);
-    const note = mismatch
-      ? 'Đơn vị bán đã thay đổi. Hãy hỏi vườn để quy đổi.'
-      : !stock(p)
-        ? 'Tạm hết, hỏi lịch có hàng'
-        : c.qty > stock(p)
-          ? 'Vượt tồn kho, cần xác nhận'
-          : p.reference
-            ? 'Giá tham khảo'
-            : '';
-    const value = mismatch || !stock(p) || !p.price ? null : Math.round(c.qty * p.price);
-    return { p, n: c.qty, u: c.priceUnit, note, value };
-  });
-}
-function totalText(rows) {
-  const known = rows.filter((r) => r.value !== null);
-  if (!known.length) return 'Chờ vườn báo giá';
-  return (
-    money(known.reduce((sum, r) => sum + r.value, 0)) +
-    (known.length < rows.length ? ' (các loại đã có giá)' : '')
-  );
-}
-function messageFor(rows, use, note) {
-  return [
-    'Chào vườn Tuấn Sơn, mình muốn hỏi mua bưởi để ' + use.toLowerCase() + '.',
-    ...rows.map(
-      ({ p, n, u, value, note }, i) =>
-        `${i + 1}. ${p.name} × ${n} ${u} — ${value === null ? 'xin báo giá' : money(value)}${note ? ' (' + note.toLowerCase() + ')' : ''}`,
-    ),
-    'Tạm tính: ' + totalText(rows) + ', chưa gồm phí ship.',
-    note.trim() ? 'Ghi chú: ' + note.trim() : '',
-    'Vườn xác nhận giúp mình số lượng, giá chính xác, phí ship và ngày giao nhé. Cảm ơn vườn!',
-  ]
-    .filter(Boolean)
-    .join('\n');
-}
-function contactControls() {
-  return `<label>Lời nhắn soạn sẵn<textarea id="msg" rows="4" readonly aria-describedby="msgHelp"></textarea></label>
- <p id="msgHelp" class="muted">Chọn kênh để sao chép lời nhắn, sau đó dán và gửi cho vườn. Vườn chỉ nhận tin khi bạn gửi.</p>
- <div class="sendGrid">
-  ${btn('zalo', 'Nhắn Zalo', 'message-circle', 'zalo')}
-  ${btn('facebook', 'Nhắn Facebook', '', 'facebook')}
-  ${btn('copy', 'Sao chép lời nhắn', 'copy', 'outline')}
-  <a class="btn outline" href="${linkFor.phone}">${icon('phone')}Gọi ngay</a>
- </div>
- <div id="copyHelp" role="status" hidden></div>`;
-}
-function refreshList() {
-  const rows = rowsForInquiry();
-  $('#askLines').innerHTML = rows
-    .map(
-      ({ p, n, u, note, value }) => `<div class="askLine">
-  <img src="${esc(p.image)}" alt=""><div><strong>${esc(p.name)}</strong>
-   <small>${value === null ? 'Hỏi giá' : money(p.price) + ' / ' + esc(u)}${note ? ' · ' + note : ''}</small>
-   <div class="lineQty">${qty({ ...p, priceUnit: u }, n)}<span>${esc(u)}</span></div>
-  </div>${circle('remove', 'trash-2', 'Bỏ ' + p.name, p.id)}</div>`,
-    )
-    .join('');
-  updateMessage();
-}
-let extraNote = '';
-function updateMessage() {
-  const rows = rowsForInquiry();
-  $('#askingTotal').textContent = totalText(rows);
-  $('#msg').value = messageFor(rows, state.use, extraNote);
-  $('#copyHelp').hidden = true;
-}
-function openList() {
-  if (!state.selected.length)
-    return show(
-      'Danh sách hỏi mua',
-      '<p>Bạn chưa chọn loại bưởi nào. Chọn nhanh từ danh mục hoặc để vườn gợi ý theo khẩu vị.</p>' +
-        btn('shop', 'Xem các loại bưởi', 'leaf') +
-        btn('quiz', 'Chọn theo khẩu vị', 'sprout', 'outline'),
-    );
-  show(
-    'Danh sách hỏi mua',
-    `<div id="askLines" role="region" aria-label="Các loại bưởi đã chọn"></div>
- <button class="moreFruit" data-act="shop">${icon('plus')}Chọn thêm loại khác</button>
- <div class="estimate"><div class="row"><b>Tạm tính</b><strong id="askingTotal" aria-live="polite"></strong></div><small>Chưa gồm phí ship, vườn sẽ báo giá chính xác qua tin nhắn.</small></div>
- <div class="useGrid"><label>Dịp dùng<select id="useFor"><option>Ăn gia đình</option><option>Biếu tặng</option></select></label>
- <label>Ghi chú (tùy chọn)<input id="extraNote" maxlength="260" placeholder="Ví dụ, cần nhận thứ Bảy"></label></div>
- ${contactControls()}`,
-  );
-  $('#useFor').value = state.use;
-  $('#extraNote').value = extraNote;
-  $('#useFor').onchange = (e) => {
-    state.use = e.target.value;
-    persist();
-    updateMessage();
-  };
-  $('#extraNote').oninput = (e) => {
-    extraNote = e.target.value;
-    updateMessage();
-  };
-  refreshList();
-}
-function changeAmount(input, n, commit) {
-  const count = amount(n);
-  if (commit) input.value = count;
-  if ($('#detailTotal')) return updateDetail();
-  const item = chosen(input.dataset.amount);
-  if (!item) return;
-  item.qty = count;
-  persist();
-  if (commit) {
-    const line = input.closest('.askLine');
-    const row = rowsForInquiry().find((r) => r.p.id === item.id);
-    if (line)
-      line.querySelector('small').textContent =
-        (row.value !== null ? money(row.p.price) + ' / ' + item.priceUnit : 'Hỏi giá') +
-        (row.note ? ' · ' + row.note : '');
-  }
-  updateMessage();
-}
-dialog.addEventListener('input', (e) => {
-  if (e.target.matches('[data-amount]')) changeAmount(e.target, e.target.value, false);
-});
-dialog.addEventListener('change', (e) => {
-  if (e.target.matches('[data-amount]')) changeAmount(e.target, e.target.value, true);
-});
-function contact(title, text) {
-  show(title, contactControls());
-  $('#msg').readOnly = false;
-  $('#msg').value = text;
-}
-async function copyMessage(channel) {
-  const field = $('#msg'),
-    value = field.value.trim(),
-    help = $('#copyHelp');
-  if (!value) {
-    field.focus();
-    return toast('Hãy nhập lời nhắn trước khi sao chép.');
-  }
-  const name = channel === 'zalo' ? 'Zalo' : 'Facebook';
-  try {
-    if (!navigator.clipboard?.writeText) throw Error('No clipboard');
-    await navigator.clipboard.writeText(value);
-  } catch {
-    if (!field.isConnected || !dialog.open) return;
-    field.focus();
-    field.select();
-    field.setSelectionRange(0, field.value.length);
-    help.hidden = false;
-    help.innerHTML =
-      'Trình duyệt chưa cho phép sao chép. Nhấn Ctrl+C, ⌘C hoặc chạm giữ phần chữ đã chọn và chọn Sao chép.' +
-      (channel
-        ? `<a class="btn" href="${linkFor[channel]}" target="_blank" rel="noopener noreferrer">Mở ${name} sau khi sao chép</a>`
-        : '');
-    toast('Hãy sao chép thủ công phần lời nhắn đã chọn.');
-    return;
-  }
-  if (!field.isConnected || !dialog.open) return;
-  help.hidden = true;
-  toast(channel ? 'Đã sao chép. Hãy dán và gửi tin trên ' + name + '.' : 'Đã sao chép lời nhắn.');
-  if (channel) {
-    // Để khách kịp đọc thông báo trước khi mở ứng dụng nhắn tin.
-    await new Promise((resolve) => setTimeout(resolve, 480));
-    if (!field.isConnected || !dialog.open) return;
-    const tab = window.open('about:blank', '_blank');
-    if (tab) {
-      tab.opener = null;
-      tab.location.replace(linkFor[channel]);
-    } else {
-      location.assign(linkFor[channel]);
-    }
-  }
-}
-// Liên hệ nổi và liên kết cuối trang cũng dùng danh sách hiện tại, nếu có.
-document.querySelectorAll('a[data-channel="zalo"],a[data-channel="facebook"]').forEach((a) => {
-  a.addEventListener('click', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-    e.preventDefault();
-    if (state.selected.length) openList();
-    else
-      contact(
-        'Nhắn vườn Tuấn Sơn',
-        'Chào vườn Tuấn Sơn, mình muốn hỏi loại bưởi đang có, giá tại vườn và lịch giao dự kiến. Vườn tư vấn giúp mình nhé!',
-      );
-    copyMessage(a.dataset.channel);
-  });
-});
-function notifyStock(p) {
-  contact(
-    'Báo khi có hàng',
-    'Chào vườn Tuấn Sơn, khi ' +
-      (p?.name || 'lứa bưởi mới') +
-      ' có hàng, vườn nhắn mình giá và lịch cắt sớm nhất nhé. Cảm ơn vườn!',
-  );
-}
-const packs = [
-  [
-    'shopping-basket',
-    'Gia đình nhỏ',
-    'Combo 5 kg',
-    'Mình muốn hỏi combo 5 kg ăn gia đình. Vườn tư vấn loại dễ ăn và số quả giúp mình nhé.',
-  ],
-  [
-    'package',
-    'Thùng gia đình',
-    'Combo 10 kg',
-    'Mình muốn hỏi thùng 10 kg ăn gia đình. Vườn tư vấn cách chọn quả và bảo quản giúp mình nhé.',
-  ],
-  [
-    'gift',
-    'Hộp quà biếu',
-    'Chọn quả đẹp, kèm thiệp',
-    'Mình muốn mua bưởi biếu tặng. Vườn gửi mình các mẫu hộp quà, số quả và lựa chọn thiệp nhé.',
-  ],
-  [
-    'truck',
-    'Đặt sỉ, công ty',
-    'Từ 30 kg trở lên',
-    'Mình muốn hỏi mua sỉ từ 30 kg. Vườn gửi giúp mình bảng giá theo số lượng và quy cách đóng thùng.',
-  ],
-];
-$('.packs').innerHTML = packs
-  .map(
-    ([i, t, s], j) =>
-      `<button class="pack" data-act="pack" data-id="${j}"><img loading="lazy" src="assets/img/${['pic1.jpeg', 'pic5.jpeg', 'pic6.jpeg', 'hai-buoi.webp'][j]}" alt=""><span class="packCopy"><strong>${t}</strong><small>${s}</small></span>${icon('message-circle')}</button>`,
-  )
-  .join('');
-function pack(j) {
-  contact(
-    packs[j][1],
-    'Chào vườn Tuấn Sơn! ' +
-      packs[j][3] +
-      '\nVườn cho mình xin báo giá, phí ship và lịch giao dự kiến. Cảm ơn vườn!',
-  );
-}
-
-// Trắc nghiệm hoạt động ngoại tuyến. AI là gợi ý bổ sung, luôn có đường nhắn vườn.
 function quiz() {
   show(
     'Chọn bưởi theo khẩu vị',
-    `<label>Bạn mua bưởi để<select id="occasion"><option>Ăn gia đình</option><option>Biếu tặng</option><option>Ăn thử lần đầu</option></select></label>
+    `<label>Dịp dùng<select id="occasion"><option>Ăn gia đình</option><option>Biếu tặng</option><option>Ăn thử lần đầu</option></select></label>
  <label>Bạn thích vị nào?<select id="taste"><option>Ngọt đậm, thơm nồng</option><option>Ngọt thanh, giòn mọng</option><option>Chua ngọt dịu nhẹ</option></select></label>
  <div id="result" class="stack"></div>
- ${CONFIG.ai ? '<hr><label>Muốn tư vấn kỹ hơn?<input id="question" maxlength="300" placeholder="Ví dụ, mua cho 4 người, dưới 200.000đ"></label>' + btn('ai', 'Hỏi AI tư vấn', 'message-circle', 'outline') + '<p class="muted" id="aiStatus" role="status"></p>' : ''}`,
+ ${CONFIG.ai ? '<hr><label>Hỏi AI về cách chọn bưởi<input id="question" maxlength="300" placeholder="Ví dụ, loại bưởi nào dễ tách múi?"></label>' + btn('ai', 'Gửi câu hỏi cho AI', 'message-circle', 'outline') + '<p class="muted" id="aiStatus" role="status"></p>' : ''}`,
   );
   $('#occasion').onchange = $('#taste').onchange = () => recommend();
   recommend();
@@ -1269,7 +994,7 @@ function recommend(ai) {
   if (!p) return;
   $('#result').innerHTML =
     `<div class="item"><img src="${esc(p.image)}" alt=""><div><strong>${esc(p.name)}</strong><small>${esc((ai?.productId === p.id && ai?.reason) || desc(p))}</small></div></div>
- ${btn(stock(p) ? 'suggest' : 'notify', stock(p) ? 'Nhắn hỏi loại này' : 'Báo khi có hàng', 'message-circle', '', p.id)}`;
+ ${btn('detail', 'Xem chi tiết', 'citrus', '', p.id)}`;
 }
 async function advise(button) {
   const target = $('#aiStatus');
@@ -1426,7 +1151,7 @@ async function sync() {
     save(productKey, rows);
     $('#status').innerHTML = icon('circle-check') + ' Đã cập nhật từ vườn';
   } catch {
-    $('#status').innerHTML = 'Giá tham khảo. <button class="retry" data-act="sync">Thử lại</button>';
+    $('#status').innerHTML = 'Danh mục tham khảo · <button class="retry" data-act="sync">Cập nhật từ vườn</button>';
   } finally {
     syncing = false;
   }
@@ -1518,13 +1243,19 @@ document.addEventListener('click', (event) => {
       if (demoTimer) endPreview();
       setScene(id);
     },
-    garden: () =>
-      contact(
-        'Hỏi chuyện nhà vườn',
-        'Chào vườn Tuấn Sơn! Vườn cho mình hỏi lứa bưởi hiện tại có vị như thế nào và nên ăn ngay hay để thêm vài ngày cho ngon ạ?',
-      ),
+    garden,
+    guide: () => show('Thông tin sử dụng', `
+      <h3>Thông tin nhà vườn</h3>
+      <p>Bưởi Tuấn Sơn · Tân Lạc, Phú Thọ. Liên hệ <a href="${esc(linkFor.phone)}">${esc(phoneText)}</a> để hỏi về sản phẩm, giao nhận, đổi quả hoặc phản ánh thông tin chưa chính xác.</p>
+      <h3>Danh mục và giá</h3>
+      <p>Đây là trang giới thiệu của nhà vườn. Giá tham khảo có thể thay đổi theo lứa hái và chưa bao gồm phí giao hàng. Website không tiếp nhận đơn hay thanh toán. Khách và vườn trao đổi trực tiếp qua điện thoại, Zalo hoặc Facebook.</p>
+      <p>Danh mục hiển thị theo thứ tự dữ liệu từ vườn, kèm các mẫu tham khảo. Bạn có thể lọc, sắp xếp theo giá và xem gợi ý dựa trên dịp dùng, khẩu vị và tình trạng sản phẩm.</p>
+      <h3>Quyền riêng tư</h3>
+      <p>Trình duyệt lưu tùy chọn giao diện, mục yêu thích, dữ liệu xem gần đây của danh mục và đánh giá chờ gửi. Bạn có thể xóa chúng trong cài đặt dữ liệu trang web.</p>
+      <p>Vườn nhận tên hiển thị, số sao và nhận xét qua Google Apps Script để duyệt trước khi công khai. Khi bạn bấm hỏi AI, câu hỏi và lựa chọn của bạn được gửi đến dịch vụ tư vấn. Vui lòng không nhập thông tin cá nhân nhạy cảm. Để đề nghị sửa hoặc gỡ đánh giá, hãy gọi vườn.</p>
+      <p>Google Maps, Zalo và Facebook áp dụng chính sách riêng khi bạn mở liên kết của họ.</p>
+      `),
     compare: () => comparison(id),
-    take: () => (p ? pick(p, chosen(p.id)?.qty || 1) : quiz()),
     filter: () => {
       category = id;
       favOnly = false;
@@ -1549,43 +1280,9 @@ document.addEventListener('click', (event) => {
         .find((el) => el.dataset.id === id)
         ?.focus({ preventScroll: true });
     },
-    detail: () => p && detail(p),
-    quick: () =>
-      p
-        ? pick(p, dialog.open ? dialog.querySelector('[data-amount]')?.value : chosen(id)?.qty || 1)
-        : toast('Hãy chọn lại sản phẩm trong danh mục.'),
-    plus: () => adjust(1),
-    minus: () => adjust(-1),
-    list: openList,
-    shop,
-    remove: () => {
-      state.selected = state.selected.filter((c) => c.id !== id);
-      persist();
-      render();
-      if (state.selected.length) {
-        refreshList();
-        $('#askLines input')?.focus();
-      } else {
-        extraNote = '';
-        openList();
-      }
-    },
-    notify: () => notifyStock(p),
-    pack: () => pack(Number(id)),
+    detail: () => p && detail(p, b.classList.contains('viewDetail')),
     quiz,
     ai: () => advise(b),
-    suggest: () => {
-      if (!p) return recommend();
-      extraNote =
-        'Mình thích vị ' +
-        $('#taste').value.toLowerCase() +
-        '.' +
-        ($('#occasion').selectedIndex === 2 ? ' Mình muốn ăn thử lần đầu.' : '');
-      pick(p, chosen(id)?.qty || 1, $('#occasion').selectedIndex === 1 ? 'Biếu tặng' : 'Ăn gia đình');
-    },
-    copy: () => copyMessage(),
-    zalo: () => copyMessage('zalo'),
-    facebook: () => copyMessage('facebook'),
     review,
     retryReviews: async () => {
       b.disabled = true;
@@ -1599,10 +1296,6 @@ document.addEventListener('click', (event) => {
       ),
     sync: refreshData,
   };
-  function adjust(delta) {
-    const input = b.closest('.qty').querySelector('input');
-    changeAmount(input, Number(input.value) + delta, true);
-  }
   if (Object.hasOwn(actions, act)) actions[act]();
 });
 $('#search').oninput = render;
@@ -1631,9 +1324,9 @@ refreshData();
   const wrap = $('#floatingContactWrap'),
     trigger = $('#contactFabBtn'),
     popover = $('#contactMenuPopover');
-  // Chừa chỗ cho nút hỏi mua, thanh lọc và nút xem 3D khi chúng ở sát đáy màn hình.
+  // Chừa chỗ cho nút liên hệ, thanh lọc và nút xem 3D khi chúng ở sát đáy màn hình.
   const targets =
-    '.info .btn, .sort, .chips button, .assurances > *, .slider #viewFruit, .fruitBar, .ctas .btn, .feature .btn, #danh-gia button, .contact a, .packCopy, .tasteLinks button, .gardenAddress';
+    '.info .btn, .sort, .chips button, .assurances > *, .slider #viewFruit, .fruitBar, .ctas .btn, .feature .btn, #danh-gia button, .contact a, .tasteLinks button, .gardenAddress';
   const nearby = new Set();
   let watcher, frame;
   function adjustDock() {

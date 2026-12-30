@@ -31,7 +31,7 @@
     <link rel="icon" href="assets/favicon.png" />
     <link rel="preload" href="assets/fonts/f0.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/f6.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=catalog1" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -119,7 +119,7 @@
       }
     </script>
     <script defer src="seasons.js"></script>
-    <script defer src="app.js"></script>
+    <script defer src="app.js?v=catalog1"></script>
   </head>
   <body>
     <header>
@@ -130,10 +130,10 @@
         </a>
         <nav id="links">
           <a href="#trang-chu" class="active">Trang chủ</a>
-          <a href="#san-pham">Chọn bưởi</a>
+          <a href="#san-pham">Các loại bưởi</a>
           <a href="#cau-chuyen">Nhà vườn</a>
           <a href="#bao-quan">Cẩm nang</a>
-          <a href="#lien-he">Liên hệ</a>
+          <a href="#lien-he">Địa chỉ</a>
         </nav>
         <div class="actions">
           <button id="theme" data-act="themes" aria-label="Đổi phông nền" title="Đổi phông nền"></button>
@@ -141,10 +141,9 @@
             <i data-i="heart"></i>
             <b id="favs" hidden></b>
           </button>
-          <button class="btn shortlist" data-act="list" aria-label="Danh sách hỏi mua" aria-haspopup="dialog">
-            <i data-i="shopping-bag"></i>
-            <span>Hỏi mua</span>
-            <b id="count">0</b>
+          <button class="btn gardenLink" data-act="garden" aria-label="Liên hệ nhà vườn" aria-haspopup="dialog">
+            <i data-i="message-circle"></i>
+            <span>Liên hệ</span>
           </button>
           <button class="round menu" data-act="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">
             <i data-i="menu"></i>
@@ -164,12 +163,12 @@
               Đặc sản Tân Lạc, Phú Thọ
             </div>
             <h1>Bưởi Tuấn Sơn</h1>
-            <div class="script">Ngọt lành từng múi</div>
+            <div class="script">Từ vườn đến nhà</div>
             <p>Tép bưởi giòn, mọng nước, thơm dịu. Vườn nhà chọn từng quả từ những gốc bưởi hơn 12 năm tuổi.</p>
             <div class="ctas">
               <a class="btn gold" href="#san-pham">
                 <i data-i="shopping-basket"></i>
-                Chọn bưởi ngay
+                Xem các loại bưởi
               </a>
               <button data-act="quiz" class="btn glass">
                 <i data-i="citrus"></i>
@@ -297,7 +296,7 @@
           <button data-act="compare">
             <img src="assets/img/ve-1.webp" width="76" height="76" alt="" />
             <span>
-              <strong>Vị ngọt tự nhiên</strong>
+              <strong>Bưởi vườn nhà</strong>
               <small>So sánh từng loại bưởi</small>
             </span>
           </button>
@@ -345,7 +344,7 @@
           <p id="status" class="muted" role="status">Đang cập nhật giá tại vườn…</p>
         </div>
         <div id="products" class="grid"></div>
-        <p class="buyGuide">Giá tạm tính chưa gồm phí giao hàng. Vườn sẽ xác nhận giá và ngày gửi qua tin nhắn.</p>
+        <p class="buyGuide">Giá chỉ để tham khảo. Website không nhận đặt hàng hoặc thanh toán. Bạn vui lòng liên hệ trực tiếp với vườn để trao đổi.</p>
       </section>
       <template id="picker">
         <article class="quizPanel">
@@ -367,11 +366,6 @@
           </div>
         </article>
       </template>
-      <section id="goi-mua-nhanh" class="wrap block">
-        <h2>Đặt theo nhu cầu</h2>
-        <p>Chọn phần bưởi bạn cần để nhắn vườn hỏi giá và lịch giao.</p>
-        <div class="packs"></div>
-      </section>
       <section id="cau-chuyen" class="story">
         <div class="wrap duo">
           <figure class="orchardMedia" id="orchardMedia">
@@ -397,8 +391,7 @@
               chăm bằng đậu tương ủ và phân hữu cơ hoai mục.
             </p>
             <p>
-              Bạn thích bưởi vừa hái còn giòn hay muốn để thêm vài hôm cho vị ngọt đậm hơn? Cứ nhắn vườn ngày bạn định
-              ăn, nhà mình sẽ tư vấn cách chọn và bảo quản.
+              Bạn muốn ghé vườn khi bưởi vào mùa? Cứ nhắn trước để nhà mình hẹn ngày và chỉ đường cho bạn.
             </p>
             <button class="btn gardenTalk" data-act="garden">
               <i data-i="message-circle"></i>
@@ -482,15 +475,12 @@
       </section>
       <div class="wrap" id="reviewNotice" role="status"></div>
       <div class="wrap" id="reviews"></div>
-      <section id="dat-truoc" class="wrap feature">
+      <section id="mua-buoi-moi" class="wrap feature">
         <div>
           <h2>Đón lứa bưởi mới</h2>
           <p>Nhắn vườn qua Zalo để nhận tin khi có đợt thu hoạch tiếp theo.</p>
         </div>
-        <button class="btn gold" data-act="notify">
-          <i data-i="bell"></i>
-          Nhận tin từ vườn
-        </button>
+        <a class="btn gold" data-channel="zalo" href="https://zalo.me/0976388240" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
       </section>
     </main>
     <footer id="lien-he">
@@ -521,6 +511,10 @@
             Facebook
           </a>
         </div>
+      </div>
+      <div class="wrap siteNotes">
+        <span>Trang giới thiệu nhà vườn · Giá chỉ để tham khảo</span>
+        <button data-act="guide" aria-haspopup="dialog">Thông tin sử dụng &amp; quyền riêng tư</button>
       </div>
     </footer>
     <aside id="floatingContactWrap" aria-label="Liên hệ nhà vườn">
