@@ -17,143 +17,12 @@ const CONFIG = Object.freeze({
   captions: '', // Tệp WebVTT nếu có
 });
 const stateKey = 'tuanSon_catalog_v1';
-const productKey = 'buoi_tuanson_products_v1';
+const productKey = 'ts_posted_only_v2';
 const pendingKey = 'ts_pending_reviews_v1';
 const approvedKey = 'ts_public_reviews_v1';
 const savedPhotos = 'buoi_tuanson_feedback_v1';
 const linkFor = { phone: 'tel:' + CONFIG.phone, zalo: CONFIG.zalo, facebook: CONFIG.facebook };
 const phoneText = CONFIG.phone.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
-
-// Danh mục tham khảo có sẵn ngay cả khi Google Sheets phản hồi chậm.
-const DEFAULT_PRODUCTS = [
-  {
-    id: 'buoi-do-tan-lac',
-    name: 'Bưởi đỏ Tân Lạc',
-    category: 'buoi-do',
-    categoryLabel: 'Bưởi Đỏ',
-    price: 25000,
-    priceUnit: '/kg',
-    originalPrice: 30000,
-    unit: 'quả (1.2 – 1.5kg)',
-    brix: 12.8,
-    badge: 'Mới thu hoạch',
-    badgeTone: 'green',
-    image: 'assets/img/pic1.jpeg',
-    shortDesc: 'Bưởi đỏ Tân Lạc có múi đỏ hồng, tép mọng nước và hương thơm dịu.',
-    fullDesc: 'Bưởi đỏ Tân Lạc có múi đỏ hồng, tép mọng nước và hương thơm dịu.',
-    storage: 'Bảo quản nơi khô thoáng mát từ 15 – 25 ngày.',
-    profile: { sweet: 90, juicy: 90, aroma: 88, crisp: 92 },
-  },
-  {
-    id: 'buoi-dien-lao',
-    name: 'Bưởi Diễn lão vườn',
-    category: 'dien',
-    categoryLabel: 'Bưởi Diễn',
-    price: 45000,
-    originalPrice: 55000,
-    unit: 'quả (0.9 – 1.1kg)',
-    brix: 13.5,
-    badge: 'Ngọt đậm nhất',
-    badgeTone: 'warm',
-    image: 'assets/img/pic3.jpeg',
-    shortDesc: 'Tép vàng óng, ráo tay, hương thơm dịu đặc trưng của bưởi Diễn.',
-    fullDesc:
-      'Thu hái từ những gốc bưởi Diễn lão trên 15 năm tuổi tại vườn Tuấn Sơn. Vỏ mỏng vàng ươm, múi ráo không nát, vị ngọt đậm đà chuẩn vị Hà Thành.',
-    storage: 'Để nơi khô thoáng tự nhiên được 45 – 60 ngày, càng xuống nước càng ngọt.',
-    profile: { sweet: 96, juicy: 84, aroma: 98, crisp: 90 },
-  },
-  {
-    id: 'buoi-da-xanh',
-    name: 'Bưởi Da Xanh ruột hồng',
-    category: 'da-xanh',
-    categoryLabel: 'Da Xanh',
-    price: 68000,
-    originalPrice: 78000,
-    unit: 'quả (1.4 – 1.6kg)',
-    brix: 12.4,
-    badge: 'Bán chạy #1',
-    badgeTone: 'ruby',
-    image: 'assets/img/pic4.jpeg',
-    shortDesc: 'Tép hồng ngọc mọng nước, không hạt, dễ tách múi.',
-    fullDesc:
-      'Bưởi Da Xanh loại 1 nặng tay, da xanh mướt ánh vàng nhẹ khi chín tới. Tép hồng ngọc đều đẹp, vị ngọt thanh giòn sần sật rất nịnh miệng.',
-    storage: 'Ngon nhất khi ăn trong 10 – 14 ngày ở nhiệt độ phòng hoặc ngăn mát tủ lạnh.',
-    profile: { sweet: 88, juicy: 96, aroma: 85, crisp: 95 },
-  },
-  {
-    id: 'buoi-nam-roi',
-    name: 'Bưởi Năm Roi Không Hạt',
-    category: 'nam-roi',
-    categoryLabel: 'Năm Roi',
-    price: 52000,
-    originalPrice: 60000,
-    unit: 'quả (1.2 – 1.4kg)',
-    brix: 11.8,
-    badge: 'Không hạt • Thanh mát',
-    badgeTone: 'green',
-    image: 'assets/img/pic5.jpeg',
-    shortDesc: 'Dáng quả lê truyền thống, vị ngọt dịu pha chút chua thanh giải ngấy tuyệt vời.',
-    fullDesc:
-      'Bưởi Năm Roi tuyển chọn quả chắc nặng, hoàn toàn không hạt, tép vàng nhạt mọng nước. Thích hợp ăn tráng miệng hằng ngày và làm gỏi bưởi tôm thịt.',
-    storage: 'Bảo quản nơi thoáng mát từ 15 – 20 ngày, ăn mát lạnh càng đậm vị.',
-    profile: { sweet: 80, juicy: 94, aroma: 86, crisp: 88 },
-  },
-  {
-    id: 'hop-qua-dai-cat',
-    name: 'Hộp quà Đại Cát',
-    category: 'qua-bieu',
-    categoryLabel: 'Quà biếu',
-    price: 265000,
-    originalPrice: 310000,
-    unit: 'hộp 2 quả VIP + thiệp',
-    brix: 13.0,
-    badge: 'Quà biếu sang trọng',
-    badgeTone: 'warm',
-    image: 'assets/img/pic6.jpeg',
-    shortDesc:
-      'Hộp mây tre đan thủ công lót giấy rơm, thắt ruy băng lụa vàng cùng 2 quả tuyển VIP có cuống lá tươi.',
-    fullDesc:
-      'Hộp gồm hai quả bưởi còn cuống lá, lót giấy rơm và thắt nơ lụa. Một tấm thiệp viết tay để bạn gửi lời chúc riêng đến người nhận.',
-    storage: 'Trưng bày sang trọng từ 15 – 30 ngày, giữ nguyên hương thơm tinh dầu tự nhiên.',
-    profile: { sweet: 92, juicy: 92, aroma: 95, crisp: 94 },
-  },
-  {
-    id: 'thung-10-buoi-dien',
-    name: 'Thùng Gia Đình 10 Quả Bưởi Diễn',
-    category: 'dien',
-    categoryLabel: 'Bưởi Diễn',
-    price: 410000,
-    originalPrice: 450000,
-    unit: 'thùng 10 quả (tặng 1 quả thử)',
-    brix: 13.5,
-    badge: 'Tiết kiệm 40.000đ',
-    badgeTone: 'green',
-    image: 'assets/img/pic3.jpeg',
-    shortDesc: 'Đóng thùng thoáng khí tiêu chuẩn nhà vườn, tặng thêm 1 quả ăn thử ngay khi giao.',
-    fullDesc:
-      'Lựa chọn kinh tế nhất cho gia đình yêu thích Bưởi Diễn. Mỗi thùng gồm 10 quả đồng đều trọng lượng từ vườn lão, bảo hành từng quả 1 đổi 1.',
-    storage: 'Xếp nơi khô ráo thoáng gió, có thể thưởng thức dần suốt 2 tháng.',
-    profile: { sweet: 96, juicy: 84, aroma: 98, crisp: 90 },
-  },
-  {
-    id: 'combo-3-vi',
-    name: 'Combo Khám Phá 3 Vị Tuấn Sơn',
-    category: 'qua-bieu',
-    categoryLabel: 'Combo',
-    price: 159000,
-    originalPrice: 185000,
-    unit: 'set 3 quả (Diễn + Da Xanh + Năm Roi)',
-    brix: 12.6,
-    badge: 'Trải nghiệm trọn vị',
-    badgeTone: 'ruby',
-    image: 'assets/img/pic1.jpeg',
-    shortDesc: 'Thưởng thức trọn vẹn 3 dòng bưởi đặc sản ngon nhất của vườn Tuấn Sơn trong một hộp.',
-    fullDesc:
-      'Gồm 1 Bưởi Diễn lão ngọt đậm, 1 Bưởi Da Xanh ruột hồng giòn ngọt và 1 Bưởi Năm Roi không hạt thanh mát — lý tưởng cho khách lần đầu trải nghiệm.',
-    storage: 'Gợi ý ăn Năm Roi trước, sau đó đến Da Xanh và để Bưởi Diễn xuống nước ăn sau cùng.',
-    profile: { sweet: 90, juicy: 93, aroma: 92, crisp: 92 },
-  },
-];
 
 // Biểu tượng Lucide, giấy phép trong assets/icons-LICENSE.txt
 document.body.insertAdjacentHTML(
@@ -703,9 +572,6 @@ const desc = (p) => p.shortDesc || p.fullDesc || 'Nhắn vườn để hỏi v�
 const validRows = (rows) =>
   listOf(rows).filter((p) => p?.id != null && String(p.id).trim() && String(p.name || '').trim());
 function normalize(p, reference) {
-  const fallback =
-    DEFAULT_PRODUCTS.find((q) => q.id === p.id || norm(p.name) === norm(q.name)) ||
-    DEFAULT_PRODUCTS.find((q) => q.category === p.category);
   let profile = p.profile;
   if (typeof profile === 'string') {
     try {
@@ -720,17 +586,13 @@ function normalize(p, reference) {
     name: String(p.name),
     reference,
     price: Number.isFinite(+p.price) && +p.price > 0 ? +p.price : 0,
-    image: imageSrc(p.image, fallback?.image),
+    image: imageSrc(p.image),
     profile: profile || {},
   };
 }
 function loadCatalog(rows, live = false) {
   const catalog = new Map();
   for (const p of validRows(rows)) catalog.set(String(p.id), normalize(p, !live));
-  for (const p of DEFAULT_PRODUCTS) {
-    if (!catalog.has(p.id) && ![...catalog.values()].some((o) => norm(o.name) === norm(p.name)))
-      catalog.set(p.id, normalize(p, true));
-  }
   products = [...catalog.values()];
   render();
   if (dialog.open && $('#tastePair'))
@@ -763,7 +625,15 @@ function render() {
     ['fruit', 'Bưởi tươi'],
     ['box', 'Thùng gia đình'],
     ['gift', 'Quà biếu & Combo'],
-  ];
+  ].filter(([key]) => key==='all' || products.some(p=>group(p)===key));
+  if(!filters.some(([key])=>key===category))category='all';
+  $('.compareBtn').hidden = products.filter(p=>group(p)==='fruit').length<2;
+  $('#san-pham .tools').hidden = products.length<2 && !$('#search').value;
+  $('#filters').hidden = products.length===0;
+  if(!products.length){
+    $('#products').innerHTML='<div class="empty">Liên hệ nhà vườn để hỏi về lứa bưởi hiện tại.'+btn('garden','Liên hệ nhà vườn','message-circle')+'</div>';
+    return;
+  }
   $('#filters').innerHTML =
     filters
       .map(
@@ -797,7 +667,7 @@ function render() {
         const bx = brixText(p);
         const summary = bx ? '<span class="bx">' + bx + '</span>' : '';
         const compare =
-          group(p) === 'fruit'
+          group(p) === 'fruit' && !$('.compareBtn').hidden
             ? `<button data-act="compare" data-id="${id}" aria-label="So sánh vị của ${esc(p.name)}">So vị</button>`
             : '';
         return `<article class="product">
@@ -991,7 +861,7 @@ function recommend(ai) {
     options.find((p) => match.test(norm(p.name))) ||
     options[0] ||
     products[0];
-  if (!p) return;
+  if (!p) { $('#result').innerHTML=btn('garden','Hỏi trực tiếp nhà vườn','message-circle');return; }
   $('#result').innerHTML =
     `<div class="item"><img src="${esc(p.image)}" alt=""><div><strong>${esc(p.name)}</strong><small>${esc((ai?.productId === p.id && ai?.reason) || desc(p))}</small></div></div>
  ${btn('detail', 'Xem chi tiết', 'citrus', '', p.id)}`;
@@ -1145,13 +1015,14 @@ async function sync() {
   if (syncing) return;
   syncing = true;
   try {
-    const rows = validRows((await api('getProducts')).products);
-    if (!rows.length) throw Error('Empty');
+    const response = await api('getProducts');
+    if(!Array.isArray(response.products)) throw Error('Invalid catalog');
+    const rows=validRows(response.products);
     loadCatalog(rows, true);
     save(productKey, rows);
-    $('#status').innerHTML = icon('circle-check') + ' Đã cập nhật từ vườn';
+    $('#status').innerHTML = rows.length ? icon('circle-check') + ' Đã cập nhật từ vườn' : 'Vườn chưa đăng sản phẩm mới.';
   } catch {
-    $('#status').innerHTML = 'Danh mục tham khảo · <button class="retry" data-act="sync">Cập nhật từ vườn</button>';
+    $('#status').innerHTML = (products.length?'Đang xem bản đã lưu':'Chưa tải được danh mục')+' · <button class="retry" data-act="sync">Cập nhật từ vườn</button>';
   } finally {
     syncing = false;
   }
@@ -1224,8 +1095,7 @@ document.addEventListener('click', (event) => {
     id = b?.dataset.id;
   if (act !== 'menu') menu(false);
   if (!act) return;
-  const sourceProduct = DEFAULT_PRODUCTS.find((item) => item.id === id);
-  const p = find(id) || (sourceProduct && products.find((q) => norm(q.name) === norm(sourceProduct.name)));
+  const p = find(id);
   const actions = {
     menu: () => menu(!$('#links').classList.contains('open')),
     close: () => dialog.close(),
@@ -1249,7 +1119,7 @@ document.addEventListener('click', (event) => {
       <p>Bưởi Tuấn Sơn · Tân Lạc, Phú Thọ. Liên hệ <a href="${esc(linkFor.phone)}">${esc(phoneText)}</a> để hỏi về sản phẩm, giao nhận, đổi quả hoặc phản ánh thông tin chưa chính xác.</p>
       <h3>Danh mục và giá</h3>
       <p>Đây là trang giới thiệu của nhà vườn. Giá tham khảo có thể thay đổi theo lứa hái và chưa bao gồm phí giao hàng. Website không tiếp nhận đơn hay thanh toán. Khách và vườn trao đổi trực tiếp qua điện thoại, Zalo hoặc Facebook.</p>
-      <p>Danh mục hiển thị theo thứ tự dữ liệu từ vườn, kèm các mẫu tham khảo. Bạn có thể lọc, sắp xếp theo giá và xem gợi ý dựa trên dịp dùng, khẩu vị và tình trạng sản phẩm.</p>
+      <p>Danh mục hiển thị các sản phẩm do nhà vườn đăng. Bạn có thể lọc, sắp xếp theo giá và xem gợi ý dựa trên dịp dùng, khẩu vị và tình trạng sản phẩm.</p>
       <h3>Quyền riêng tư</h3>
       <p>Trình duyệt lưu tùy chọn giao diện, mục yêu thích, dữ liệu xem gần đây của danh mục và đánh giá chờ gửi. Bạn có thể xóa chúng trong cài đặt dữ liệu trang web.</p>
       <p>Vườn nhận tên hiển thị, số sao và nhận xét qua Google Apps Script để duyệt trước khi công khai. Khi bạn bấm hỏi AI, câu hỏi và lựa chọn của bạn được gửi đến dịch vụ tư vấn. Vui lòng không nhập thông tin cá nhân nhạy cảm. Để đề nghị sửa hoặc gỡ đánh giá, hãy gọi vườn.</p>
@@ -1520,7 +1390,7 @@ refreshData();
     loading = false,
     visible = false,
     requested = false,
-    wants3D = false;
+    wants3D = !conserve();
   function showModel(active) {
     active = !!(active && ready);
     if (!active && zoom.open) zoom.close();
@@ -1555,17 +1425,17 @@ refreshData();
     button.disabled = true;
     button.querySelector('span').textContent = 'Đang tải…';
     const script = document.createElement('script');
-    script.src = 'pomelo3d.js';
+    script.src = 'pomelo3d.js?v=fruit3';
     script.onerror = () => {
       script.remove();
       failed();
     };
-    script.onload = () => {
-      loading = false;
-      button.disabled = false;
+    script.onload = async () => {
       if (!window.initPomelo) return failed();
       try {
-        window.initPomelo(fallback);
+        await window.initPomelo(fallback);
+        loading = false;
+        button.disabled = false;
         ready = true;
         showModel(wants3D);
       } catch {

@@ -1,327 +1,137 @@
 'use strict';
-// A small self-contained textured mesh renderer. No WebGL or network request needed.
-window.initPomelo = function initPomelo(usePhoto) {
-  const lowPower =
-    matchMedia('(max-width:780px)').matches ||
-    navigator.hardwareConcurrency <= 4 ||
-    navigator.deviceMemory <= 4;
-  const Pomelo3D = (() => {
-    const TAU = Math.PI * 2,
-      { sin, cos, abs, sqrt, max, min } = Math;
-    const clamp = (x, l, h) => max(l, min(x, h));
-    let seed = 529313;
-    const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-    const materials = new Map();
-    function texture(type) {
-      if (materials.has(type)) return materials.get(type);
-      const c = document.createElement('canvas');
-      const fullW = type === 'peel' ? 1024 : type === 'pink' ? 768 : 256,
-        fullH = type === 'peel' ? 512 : fullW;
-      const w = fullW,
-        h = fullH;
-      c.width = w;
-      c.height = h;
-      const g = c.getContext('2d', { willReadFrequently: true });
-      function fill(d, color) {
-        g.fillStyle = color;
-        g.fill(new Path2D(d));
-      }
-      function line(d, color, weight = 1) {
-        g.strokeStyle = color;
-        g.lineWidth = weight;
-        g.stroke(new Path2D(d));
-      }
-      function oval(x, y, rx, ry, angle, color) {
-        g.beginPath();
-        g.ellipse(x, y, rx, ry, angle, 0, TAU);
-        g.fillStyle = color;
-        g.fill();
-      }
-      if (type === 'peel') {
-        const wash = g.createLinearGradient(0, 0, 0, h);
-        ['#769119', '#9ab817', '#b2c819', '#9db720', '#a7af1b'].forEach((s, i) =>
-          wash.addColorStop(i / 4, s),
-        );
-        g.fillStyle = wash;
-        g.fillRect(0, 0, w, h);
-        for (let i = 0; i < 950; i++) {
-          const x = random() * w,
-            y = random() * h,
-            r = 3 + random() * 32;
-          oval(x, y, r, r, 0, i % 3 ? '#407e110b' : '#ffda1620');
-        }
-        for (let i = 0; i < (lowPower ? 13500 : 35000); i++) {
-          const x = random() * w,
-            y = random() * h,
-            r = 0.55 + random() * 1.45;
-          oval(x, y, r, r, 0, '#4c560d49');
-          oval(x - 0.35, y + 0.82, r * 0.69, r * 0.56, 0, '#faff9c93');
-        }
-      } else if (type === 'pink') {
-        // Membranes curve outwards from the pith. Each juice sac has its own highlight.
-        g.translate(w / 2, h / 2);
-        const base = g.createRadialGradient(0, 0, 18, 0, 0, w / 2);
-        [
-          [0, '#fff8eb'],
-          [0.69, '#ffcfbc'],
-          [0.83, '#ffe3cd'],
-          [0.955, '#fff9e0'],
-          [0.982, '#e0e8a9'],
-          [0.986, '#9bac32'],
-          [1, '#809e16'],
-        ].forEach(([t, col]) => base.addColorStop(t, col));
-        g.fillStyle = base;
-        g.fillRect(-w / 2, -h / 2, w, h);
-        for (let i = 0; i < 10500; i++) {
-          const a = random() * TAU,
-            r = (random() * w) / 2;
-          oval(
-            cos(a) * r,
-            sin(a) * r,
-            1 + random() * 2,
-            random() * 1.8,
-            a,
-            i % 2 ? '#fffded66' : '#d5987938',
-          );
-        }
-        const count = 14,
-          step = TAU / count;
-        for (let j = 0; j < count; j++) {
-          g.save();
-          g.rotate(step * j + 0.07);
-          const R = 301 + random() * 17,
-            edge = R * sin(step / 2) - 4,
-            x = R * cos(step / 2),
-            core = 22 + random() * 14;
-          const d =
-            'M' +
-            core +
-            ' 0 Q' +
-            (core + 5) +
-            ' -9 ' +
-            (x - 26) +
-            ' ' +
-            (-edge + 6) +
-            ' Q' +
-            x +
-            ' ' +
-            (-edge - 1) +
-            ' ' +
-            (x + 4) +
-            ' ' +
-            (-edge + 20) +
-            ' Q' +
-            (R + 12) +
-            ' 0 ' +
-            (x + 4) +
-            ' ' +
-            (edge - 16) +
-            ' Q' +
-            x +
-            ' ' +
-            (edge + 2) +
-            ' ' +
-            (x - 22) +
-            ' ' +
-            (edge - 5) +
-            ' Q' +
-            (core + 3) +
-            ' 8 ' +
-            core +
-            ' 0';
-          fill(d, '#e5544c');
-          line(d, '#fff3d9', 4);
-          g.clip(new Path2D(d));
-          for (let k = 0; k < (lowPower ? 380 : 800); k++) {
-            const r = core + sqrt(random()) * (R + 8 - core);
-            const y = (random() - 0.5) * r * 0.47,
-              dy = y / max(1, r);
-            const l = 6 + random() * 17,
-              b = 1.9 + random() * 4;
-            const col = ['#d83a31', '#f35e4e', '#ff7b65', '#ff9791', '#e74742', '#fe7164'][
-              Math.floor(random() * 6)
-            ];
-            const a = dy + (random() - 0.5) * 0.28;
-            oval(r, y, l, b, a, col);
-            oval(r, y + b * 0.61, l * 0.8, b * 0.26, a, '#a81e2d47');
-            oval(r - 2, y - b * 0.54, l * 0.7, b * 0.18, a, '#ffded294');
-            if (random() > 0.5) oval(r - 4, y - b * 0.37, l * 0.25, b * 0.25, a, '#fff8dfcf');
-          }
-          g.restore();
-        }
-        for (let i = 0; i < 22; i++) {
-          const a = random() * TAU;
-          oval(cos(a) * 11, sin(a) * 11, 12 + random() * 15, 2.5, a, '#fff3d2ad');
-        }
-      } else if (type === 'pulp') {
-        g.fillStyle = '#f37660';
-        g.fillRect(0, 0, w, h);
-        for (let i = 0; i < 2500; i++) {
-          const x = random() * w,
-            y = random() * h,
-            l = 5 + random() * 11,
-            b = 1.4 + random() * 3.2;
-          const a = (y / h - 0.5) * 0.84 + random() * 0.3;
-          oval(x, y, l, b, a, ['#fb7766', '#e4584e', '#ffc4a0', '#ff9885', '#fe8374'][i % 5]);
-          oval(x + 1, y - b * 0.5, l * 0.6, b * 0.17, a, '#fff6e49a');
-          oval(x - 1, y + b * 0.53, l * 0.8, b * 0.25, a, '#a1342d56');
-        }
-      } else if (type === 'leaf') {
-        const wash = g.createLinearGradient(0, 0, 0, h);
-        ['#578416', '#285c0a', '#569619', '#356410', '#164408', '#438419'].forEach((s, i) =>
-          wash.addColorStop(i / 5, s),
-        );
-        g.fillStyle = wash;
-        g.fillRect(0, 0, w, h);
-        for (let i = -5; i < 19; i++) {
-          const x = i * 16;
-          for (const dir of [-1, 1]) {
-            line('M' + x + ' 128 q42 ' + dir * 18 + ' 69 ' + dir * 134, '#c9e65f60', 1.6);
-            line('M' + (x + 4) + ' 128 q34 ' + dir * 40 + ' 42 ' + dir * 100, '#d7fc7a39', 0.8);
-          }
-        }
-        fill('M0 121 L256 128 L0 134Z', '#c1cf58');
-      } else {
-        g.fillStyle = '#796033';
-        g.fillRect(0, 0, w, h);
-        for (let i = 0; i < 140; i++)
-          ((g.fillStyle = i % 2 ? '#dbbb754a' : '#3c280e60'),
-            g.fillRect(random() * w, 0, 1 + random() * 4, h));
-      }
-      // Draw textures at their own coordinates, then keep a smaller sampling buffer.
-      const k = lowPower ? 0.5 : 1,
-        texW = w * k,
-        texH = h * k;
-      let surface = g;
-      if (lowPower) {
-        const small = document.createElement('canvas');
-        small.width = texW;
-        small.height = texH;
-        surface = small.getContext('2d', { willReadFrequently: true });
-        surface.drawImage(c, 0, 0, texW, texH);
-      }
-      const rgb = surface.getImageData(0, 0, texW, texH).data;
-      for (let i = 0; i < rgb.length; i += 4) {
-        const k = (random() - 0.5) * (type === 'peel' ? 28 : 13);
-        rgb[i] += k;
-        rgb[i + 1] += k;
-        rgb[i + 2] += k;
-      }
-      const result = { rgb, w: texW, h: texH };
-      materials.set(type, result);
-      return result;
+// All three views share the same meshes on WebGL and on the software fallback.
+window.initPomelo = async function initPomelo(usePhoto) {
+  const lowPower = matchMedia('(max-width:780px)').matches ||
+    navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 4;
+  const Pomelo3D = await (async () => {
+    const TAU = Math.PI * 2, {sin, cos, abs, sqrt, max, min} = Math;
+    const clamp = (x, lo, hi) => max(lo, min(hi,x));
+    const surface = document.createElement('canvas');
+    let gl = surface.getContext('webgl', {alpha:true, antialias:true, depth:true, powerPreference:'low-power'});
+    const detail = gl && !navigator.connection?.saveData;
+    const maps = {};
+    const files = ['cut','peel','leaf','pulp'];
+    await Promise.all(files.concat(detail ? files.map(t=>t+'-h') : []).map(async key=>{
+      const image = new Image();
+      image.src = 'assets/3d/'+key+'.webp';
+      await image.decode();
+      const limit=lowPower && key !== 'cut' ? 1024 : 2048;
+      if(image.width > limit){
+        const c = document.createElement('canvas');
+        c.width=limit;
+        c.height=limit*image.height/image.width;
+        c.getContext('2d').drawImage(image,0,0,c.width,c.height);
+        maps[key]=c;
+      } else maps[key]=image;
+    }));
+    const bark=document.createElement('canvas');
+    bark.width=bark.height=128;
+    const brush=bark.getContext('2d');
+    for(let x=0;x<128;x++){
+      brush.fillStyle='hsl(37 48% '+(24+18*sin(18*x)**2)+'%)';
+      brush.fillRect(x,0,1,128);
     }
+    maps.stem=bark;
+    const samples=new Map();
+    function texture(key){
+      if(samples.has(key))return samples.get(key);
+      const c=document.createElement('canvas'), img=maps[key];
+      const w=c.width=Math.min(1024,img.width), h=c.height=w*img.height/img.width;
+      const ctx=c.getContext('2d');
+      ctx.drawImage(img,0,0,w,h);
+      const tex={rgb:ctx.getImageData(0,0,w,h).data,w,h};
+      samples.set(key,tex);
+      return tex;
+    }
+    let magnify=1;
+    const scales = new Map([[true,.379],[false,.357],[2,.387]]);
+    function offset(cut,pitch){return cut===2 ? 0 : .059*cos(pitch)*(2-magnify);}
     const models = new Map();
-    function makeModel(cut) {
-      const key = cut;
-      if (models.has(key)) return models.get(key);
-      const meshes = [];
-      function mesh(cols, rows, type, point) {
-        const vertices = [],
-          edges = [];
-        for (let j = 0; j <= rows; j++)
-          for (let i = 0; i <= cols; i++) {
-            const idx = vertices.length;
-            const u = i / cols,
-              v = j / rows;
-            const [x, y, z, nx, ny, nz, s = u, t = v, ao = 1] = point(u, v);
-            vertices.push({ x, y, z, nx, ny, nz, s, t, ao, X: 0, Y: 0, Z: 0, light: 0, shine: 0 });
-            if (i && j) edges.push(idx - cols - 2, idx - cols - 1, idx, idx - cols - 2, idx, idx - 1);
-          }
-        meshes.push({ type, vertices, edges, tex: texture(type) });
-      }
-      const cutAngle = 1.47,
-        seg = lowPower ? 36 : 56,
-        bands = lowPower ? 24 : 36;
-      function radius(y) {
-        return (1.012 - 0.094 * y - 0.03 * y * y) * sqrt(max(0, 1 - y * y));
-      }
-      if (cut === 2) {
-        // Twelve individually curved segments with two exposed faces and a rounded outer membrane.
-        for (let i = 0; i < 12; i++) {
-          const a = (i * TAU) / 12,
-            gap = 0.22,
-            spread = 0.36;
-          const first = meshes.length;
-          function wedge(b, y, r, s, t, n, ny) {
-            const h = spread + r * cos(b),
-              d = r * sin(b);
-            return [
-              h * sin(a) + d * cos(a),
-              y,
-              h * cos(a) - d * sin(a),
-              sin(a + n),
-              ny,
-              cos(a + n),
-              s,
-              t,
-              0.79 + 0.21 * r,
-            ];
-          }
-          for (const sign of [-1, 1]) {
-            mesh(8, 22, 'pulp', (u, v) => {
-              const y = sin((v - 0.5) * Math.PI),
-                r = radius(y) * u;
-              return wedge(sign * gap, y, r, u, v, sign * (gap + Math.PI / 2), 0);
-            });
-          }
-          mesh(9, 22, 'pulp', (u, v) => {
-            const y = sin((v - 0.5) * Math.PI),
-              r = radius(y),
-              b = (u * 2 - 1) * gap;
-            return wedge(b, y, r, u, v, b, 1.1 * y);
-          });
-          for (let j = first; j < meshes.length; j++) meshes[j].angle = a;
+    function makeModel(cut){
+      if(models.has(cut))return models.get(cut);
+      const meshes=[];
+      function mesh(cols,rows,type,point){
+        const vertices=[],edges=[];
+        for (let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+          const idx=vertices.length,u=i/cols,v=j/rows;
+          const [x,y,z,nx,ny,nz,s=u,t=v,ao=1]=point(u,v);
+          vertices.push({x,y,z,nx,ny,nz,s,t,ao,X:0,Y:0,Z:0,light:0,shine:0});
+          if(i&&j)edges.push(idx-cols-2,idx-cols-1,idx,idx-cols-2,idx,idx-1);
         }
-        models.set(key, meshes);
+        meshes.push({type,vertices,edges,get tex(){return texture(type)}});
+      }
+      if(cut===2){
+        // Three peeled segments with separately rounded backs and tapered ends.
+        const slices=[
+          [-.18,.59,-.66, .29, .16, .88],
+          [ .19,.10, .00,-.21,-.07, .98],
+          [-.09,-.39,.67, .12, .06, 1.03],
+        ];
+        slices.forEach(([dx,dy,dz,rz,ry,size],k)=>{
+          function slice(u,v){
+            const a=(u-.5)*Math.PI,b=v*TAU;
+            const x=sin(a),r=max(0,cos(a))**.76,f=(1-cos(b))*.5;
+            const t=.965*f+.035*min(b,TAU-b)/Math.PI;
+            const lobe=.004*sin(65*x+3*b+k)+.002*cos(99*x-2*b)+.002*sin(129*x+8*b);
+            const y=.37-.16*r-.806*r*t+r*(.013*sin(8*x+k)+lobe);
+            const z=sin(b)*r*(.205+.138*f+lobe)+.033*sin(3*x+k);
+            const X=x*cos(ry)+z*sin(ry);
+            return [dx+size*(X*cos(rz)-y*sin(rz)),dy+size*(y*cos(rz)+X*sin(rz)),
+                    dz+size*(z*cos(ry)-x*sin(ry)), k===1 ? .5-x*.5 : .5+x*.5,
+                    clamp(.974*r*t+.012*(k===1?1:0)+.004*(1-r),0,1), .79+.085*k+.05*y];
+          }
+          mesh(gl?152:66,gl?50:26,'pulp',(u,v)=>{
+            const [x,y,z,s,t,ao]=slice(u,v);
+            const a=slice(clamp(u+.004,0,1),v),b=slice(clamp(u-.004,0,1),v);
+            const l=slice(clamp(u,.001,.999),v+.003),h=slice(clamp(u,.001,.999),v-.003);
+            const [ax,ay,az]=a.map((q,i)=>q-b[i]),[bx,by,bz]=l.map((q,i)=>q-h[i]);
+            const nx=az*by-ay*bz,ny=ax*bz-az*bx,nz=ay*bx-ax*by;
+            const length=Math.hypot(nx,ny,nz)||1;
+            return [x,y,z,nx/length,ny/length,nz/length,s,t,ao];
+          });
+        });
+        models.set(cut,meshes);
         return meshes;
       }
-      const offset = cut ? cutAngle : 0;
-      mesh(seg, bands, 'peel', (u, v) => {
-        const a = offset + u * (TAU - offset * 2),
-          b = (v - 0.5) * Math.PI,
-          y = sin(b),
-          r = radius(y);
-        const x = r * sin(a),
-          z = r * cos(a),
-          ao = 1 - 0.21 * Math.pow(max(0, y), 9) * (0.6 - 0.4 * sin(a));
-        return [x, y, z, cos(b) * sin(a), y + 0.098 * cos(b) ** 2, cos(b) * cos(a), a / TAU, 1 - v, ao];
+      function radius(y){return (1.012-.082*y-.022*y*y)*sqrt(max(0,1-y*y));}
+      const bands=gl?84:44,seg=gl?120:64;
+      const start=cut?Math.PI/2:0;
+      mesh(seg,bands,'peel',(u,v)=>{
+        const a=start+u*(TAU-2*start),b=(v-.5)*Math.PI,y=sin(b);
+        const r=radius(y)*(1+.003*sin(a*12)*cos(b)**2+.002*sin(a*8)*cos(b));
+        return [r*sin(a),y,r*cos(a),cos(b)*sin(a),y+.087*cos(b)**2,cos(b)*cos(a),
+                a/TAU,1-v,1-.29*max(0,y)**8*(.55-.45*sin(a))];
       });
-      if (cut)
-        mesh(12, bands, 'pink', (u, v) => {
-          const b = (v - 0.5) * Math.PI,
-            y = sin(b),
-            r = radius(y);
-          return [
-            (u * 2 - 1) * r * sin(cutAngle),
-            y,
-            r * cos(cutAngle),
-            0.22 * (2 * u - 1) * cos(b),
-            0.27 * y,
-            1,
-            0.5 + (u - 0.5) * cos(b),
-            0.5 - y * 0.5,
-            1 - 0.09 * (y * y + (2 * u - 1) ** 2 * cos(b) ** 2),
-          ];
+      if(cut){
+        // Radial relief, slightly recessed centre and raised cut lobes.
+        mesh(gl?176:76,gl?82:34,'cut',(u,v)=>{
+          const a=u*TAU, x=cos(a)*v,y=sin(a)*v;
+          const rim=1.012-.082*y-.022*y*y;
+          const groove=sin(13*(a+.03*sin(4*a+.6)+.029*sin(3*a)+.019*sin(7*a+1.1)+.017*sin(7*v+4*a)));
+          const depth=.001+.023*min(1,v*8)*clamp((.84-v)*22,0,1)*(.7+.3*cos(13*a))
+                    -.096*Math.exp(-((v/.058)**2));
+          return [x*rim,y,depth,.125*x+.045*sin(a)*groove,.125*y-.045*cos(a)*groove,
+                  1,.5+.5*x,.5-.5*y,1-.26*Math.exp(-((v/.07)**2))];
         });
+      }
       // Tapered citrus stem and two curved, folded leaf blades.
       mesh(12, 5, 'stem', (u, v) => {
         const a = u * TAU,
           r = 0.049 - 0.017 * v;
-        return [sin(a) * r + 0.108 * v * v, 0.952 + 0.363 * v, cos(a) * r - 0.012 * v, sin(a), 0.16, cos(a)];
+        return [sin(a) * r + 0.108 * v * v, 0.952 + 0.341 * v, cos(a) * r - 0.012 * v, sin(a), 0.16, cos(a)];
       });
       for (const [sign, length, width, depth] of [
-        [-1, 1.08, 0.235, 0.48],
-        [1, 0.86, 0.182, -0.28],
+        [-1, 1.02, 0.212, 0.21],
+        [1, 0.85, 0.192, -0.28],
       ]) {
         const blade = (u, v) => {
           const q = 2 * v - 1,
             belly = sin(u * Math.PI) ** 0.86;
           return [
             0.056 + sign * length * u,
-            1.179 +
-              0.084 * sin(u * Math.PI) -
-              (sign < 0 ? 0.55 : 0.22) * u * u +
+            1.143 +
+              0.037 * sin(u * Math.PI) -
+              (sign < 0 ? 0.48 : 0.28) * u * u +
               belly * width * (0.94 * q + 0.19 * abs(q)),
             depth * u + belly * width * (0.73 * q - 0.39 * abs(q)),
           ];
@@ -340,8 +150,150 @@ window.initPomelo = function initPomelo(usePhoto) {
           return [...p, (ay * bz - az * by) * k, -ax * bz * k, len ? ax * by * k : 1, u, v, 0.82 + 0.18 * u];
         });
       }
-      models.set(key, meshes);
+      models.set(cut, meshes);
       return meshes;
+    }
+    // Texture gradients perturb the 3D surface normal in the moving camera frame.
+    function hardware(){
+      if(!gl.getExtension('OES_standard_derivatives'))return null;
+      function compile(type,source){
+        const shader=gl.createShader(type);
+        gl.shaderSource(shader,source);
+        gl.compileShader(shader);
+        if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader));
+        return shader;
+      }
+      const program=gl.createProgram();
+      gl.attachShader(program,compile(gl.VERTEX_SHADER,`
+        attribute vec3 position, normal, uvAO;
+        uniform mat3 model;
+        uniform vec2 fit;
+        varying vec3 pos,N,tex;
+        void main(){
+          pos=model*position;
+          tex=uvAO;
+          N=model*normal;
+          gl_Position=vec4(pos.xy*vec2(.8,1.)*fit.x-vec2(0.,fit.y),-pos.z*.42,1.);
+        }
+      `));
+      gl.attachShader(program,compile(gl.FRAGMENT_SHADER,`
+        #extension GL_OES_standard_derivatives : enable
+        precision highp float;
+        uniform sampler2D tint, relief;
+        uniform vec2 stepUV;
+        uniform float strength, kind;
+        varying vec3 pos,N,tex;
+        float power(float n,float k){return pow(clamp(n,0.,1.),k);}
+        void main(){
+          vec2 uv=tex.xy;
+          vec3 rgb=texture2D(tint,uv).rgb;
+          vec3 n=normalize(N);
+          if(kind==3. && n.z<0.)n=-n;
+          vec3 dx=dFdx(pos),dy=dFdy(pos);
+          vec2 tx=dFdx(uv),ty=dFdy(uv);
+          float hand=sign(tx.x*ty.y-tx.y*ty.x);
+          vec3 T=hand*normalize(dx*ty.y-dy*tx.y+vec3(1e-9));
+          vec3 B=hand*normalize(dy*tx.x-dx*ty.x+vec3(1e-9));
+          vec2 ex=vec2(stepUV.x,0.),ey=vec2(0.,stepUV.y);
+          float dhx=texture2D(relief,uv+ex).r-texture2D(relief,uv-ex).r;
+          float dhy=texture2D(relief,uv+ey).r-texture2D(relief,uv-ey).r;
+          vec3 m=normalize(n-strength*(T*dhx+B*dhy));
+          vec3 key=normalize(vec3(-.52,.66,.62));
+          vec3 side=normalize(vec3(.79,.36,.22));
+          vec3 rim=normalize(vec3(.75,.61,-.35));
+          vec3 eye=vec3(0.,0.,1.);
+          float lambert=max(0.,dot(m,key));
+          float wrap=clamp(.24+.76*dot(n,key),0.,1.);
+          float sparkle=max(0.,dot(m,normalize(eye+key)));
+          float strip=max(0.,dot(m,normalize(eye+side)));
+          float sheen=power(dot(m,rim),3.);
+          float edge=power(1.-n.z,3.);
+          float light=.33+.37*wrap+.42*lambert+.12*max(0.,-m.y)+.12*max(0.,dot(side,n));
+          vec3 shine=vec3(1.,.98,.86)*(.14*power(sparkle,19.)+.34*power(sparkle,82.)+.07*power(strip,66.));
+          shine+=vec3(.71,.74,.36)*(.43*sheen+.09*edge);
+          if(kind==1.||kind==2.){
+            float pulp=smoothstep(.1,.48,rgb.r-rgb.g);
+            float wet=.15+.85*pulp;
+            float sharp=power(sparkle,128.)+.55*power(strip,163.);
+            float broad=power(sparkle,26.)+.32*power(strip,34.);
+            if(kind==1.){
+              light=.83+.09*wrap+.136*lambert+.024*pos.y;
+            }else{
+              light=.61+.20*wrap+.27*lambert+.1*max(0.,dot(side,n))+.1*edge;
+              rgb.r+=.13*(1.-lambert);
+            }
+            shine=vec3(1.,.97,.86)*(sharp*.65+broad*.129)*wet;
+            shine+=vec3(1.,.39,.19)*sheen*.28;
+          }
+          if(kind==3.){light=.75+.32*wrap+.19*lambert;shine*=.43;}
+          gl_FragColor=vec4((rgb*light+shine)*tex.z,1.);
+        }
+      `));
+      gl.linkProgram(program);
+      if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
+      gl.useProgram(program);
+      const loc=name=>gl.getUniformLocation(program,name);
+      const attrs=['position','normal','uvAO'].map(n=>gl.getAttribLocation(program,n));
+      const U=Object.fromEntries(['model','fit','stepUV','strength','kind'].map(n=>[n,loc(n)]));
+      gl.uniform1i(loc('tint'),0);
+      gl.uniform1i(loc('relief'),1);
+      gl.enable(gl.DEPTH_TEST);
+      const refs=new Map();
+      const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+      function bind(name,num){
+        gl.activeTexture(gl.TEXTURE0+num);
+        if(refs.has(name)){gl.bindTexture(gl.TEXTURE_2D,refs.get(name));return;}
+        const tex=gl.createTexture();
+        refs.set(name,tex);
+        gl.bindTexture(gl.TEXTURE_2D,tex);
+        const mode=num===1 ? gl.LUMINANCE : gl.RGBA;
+        gl.texImage2D(gl.TEXTURE_2D,0,mode,mode,gl.UNSIGNED_BYTE,maps[name]);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+        if(aniso&&!lowPower&&num===0)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,2);
+        gl.generateMipmap(gl.TEXTURE_2D);
+      }
+      function buffer(target,data){
+        const b=gl.createBuffer();
+        gl.bindBuffer(target,b);
+        gl.bufferData(target,data,gl.STATIC_DRAW);
+        return b;
+      }
+      const kinds={peel:[0,.89],cut:[1,1.7],pulp:[2,1.58],leaf:[3,.47],stem:[4,0]};
+      return (yaw,pitch,roll,cut)=>{
+        const sy=sin(yaw),cy=cos(yaw),sx=sin(pitch),cx=cos(pitch),sr=sin(roll),cr=cos(roll);
+        gl.viewport(0,0,surface.width,surface.height);
+        gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+        gl.uniformMatrix3fv(U.model,false,[
+          cy*cr-sy*sx*sr,cy*sr+sy*sx*cr,-sy*cx,
+          -cx*sr,cx*cr,sx,
+          sy*cr+cy*sx*sr,sy*sr-cy*sx*cr,cy*cx
+        ]);
+        gl.uniform2f(U.fit,scales.get(cut)*magnify*2,2*offset(cut,pitch));
+        for(const m of makeModel(cut)){
+          if(!m.vbo){
+            const data=new Float32Array(m.vertices.length*9);
+            m.vertices.forEach(({x,y,z,nx,ny,nz,s,t,ao},i)=>data.set([x,y,z,nx,ny,nz,s,t,ao],9*i));
+            m.vbo=buffer(gl.ARRAY_BUFFER,data);
+            m.ibo=buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(m.edges));
+          }
+          const [kind,strength]=kinds[m.type];
+          const key=detail && strength ? m.type+'-h' : 'stem';
+          bind(m.type,0);bind(key,1);
+          gl.uniform2f(U.stepUV,1/maps[key].width,1/maps[key].height);
+          gl.uniform1f(U.kind,kind);
+          gl.uniform1f(U.strength,detail?strength:0);
+          gl.bindBuffer(gl.ARRAY_BUFFER,m.vbo);
+          attrs.forEach((a,i)=>{
+            gl.enableVertexAttribArray(a);
+            gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,i*12);
+          });
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ibo);
+          gl.drawElements(gl.TRIANGLES,m.edges.length,gl.UNSIGNED_SHORT,0);
+        }
+      };
     }
     // Orthographic projection with a depth buffer and interpolated surface lighting.
     function renderer(canvas) {
@@ -390,27 +342,24 @@ window.initPomelo = function initPomelo(usePhoto) {
       return function draw(yaw, pitch, roll, cut, time) {
         const cr = cos(roll),
           sr = sin(roll),
-          scale = height * (cut === 2 ? 0.222 : 0.341);
+          scale = height * scales.get(cut)*magnify;
         pixels.fill(0);
         depth.fill(-5);
         const sy = sin(yaw),
           cy = cos(yaw),
           sx = sin(pitch),
           cx = cos(pitch);
-        for (const { type, vertices, edges, tex, angle } of makeModel(cut)) {
-          const extra = cut === 2 ? 0.07 + 0.07 * sin(time * 1.3) + 0.12 * cos(3 * angle) : 0;
-          const ox = extra ? extra * sin(angle) : 0,
-            oz = extra ? extra * cos(angle) : 0;
-          const oy = cut === 2 ? 0.08 * sin(2 * angle + time * 1.3) : 0;
-          const interior = type === 'pink' || type === 'pulp',
+        for (const { type, vertices, edges, tex } of makeModel(cut)) {
+          
+          const interior = type === 'cut' || type === 'pulp',
             leaf = type === 'leaf';
           for (const v of vertices) {
-            const z = (v.z + oz) * cy - (v.x + ox) * sy;
-            const x = (v.x + ox) * cy + (v.z + oz) * sy,
-              y = (v.y + oy) * cx - z * sx;
+            const z = v.z * cy - v.x * sy;
+            const x = v.x * cy + v.z * sy,
+              y = v.y * cx - z * sx;
             v.X = width * 0.5 + scale * (x * cr - y * sr);
-            v.Y = height * (cut === 2 ? 0.5 : 0.5 + 0.054 * cx) - scale * (y * cr + x * sr);
-            v.Z = (v.y + oy) * sx + z * cx;
+            v.Y = height * (0.5 + offset(cut,pitch)) - scale * (y * cr + x * sr);
+            v.Z = v.y * sx + z * cx;
             const n = v.nz * cy - v.nx * sy;
             let nx = v.nx * cy + v.nz * sy,
               ny = v.ny * cx - n * sx,
@@ -431,7 +380,7 @@ window.initPomelo = function initPomelo(usePhoto) {
             v.light = leaf
               ? 0.77 + 0.73 * max(0, nz)
               : interior
-                ? (cut === 2 ? 0.74 + 0.52 * max(0, d) : 0.97 + 0.09 * d) * v.ao
+                ? (cut === 2 ? 0.82 + 0.32 * max(0, d) : 0.97 + 0.09 * d) * v.ao
                 : light * v.ao;
             const h = max(0, -0.291 * nx + 0.368 * ny + 0.882 * nz);
             v.shine = interior ? 4 : Math.pow(min(1, h), leaf ? 28 : 42) * (leaf ? 76 : 65) + 75 * rim ** 4;
@@ -442,14 +391,15 @@ window.initPomelo = function initPomelo(usePhoto) {
         ctx.putImageData(image, 0, 0);
       };
     }
-    // Render the two halves of each inclined orbit on opposite sides of the fruit.
-    function scene(canvas) {
-      const g = canvas.getContext('2d'),
-        w = canvas.width,
-        h = canvas.height;
-      const surface = document.createElement('canvas');
-      surface.width = surface.height = h;
-      const drawFruit = renderer(surface);
+    let gpu;
+    try{gpu=gl && hardware();}catch{gpu=null;}
+    if(!gpu)gl=null;
+    if(gpu)surface.addEventListener('webglcontextlost',usePhoto);
+    const raster=gpu ? surface : document.createElement('canvas');
+    function scene(canvas){
+      const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+      raster.width=w; raster.height=h;
+      const drawFruit=gpu || renderer(raster);
       function glint(x, y, r) {
         g.save();
         g.translate(x, y);
@@ -573,17 +523,19 @@ window.initPomelo = function initPomelo(usePhoto) {
           }
           g.restore();
         }
+        if(magnify===1){
         orbit(0, false);
         orbit(1, false);
-        g.drawImage(surface, -h / 2, -h * 0.52);
+         
         orbit(1, true);
         orbit(0, true);
+        }
+        g.drawImage(raster,-w/2,-h*.52);
         g.restore();
       };
     }
-    return { scene };
+    return {scene, accelerated:!!gpu, scale(value){ magnify=value; }};
   })();
-
   (() => {
     const hero = $('.hero'),
       display = $('#fruitDisplay'),
@@ -595,7 +547,7 @@ window.initPomelo = function initPomelo(usePhoto) {
       photo = $('#viewFruit');
     const { sin, cos, abs, min, max } = Math;
     const names = ['Bưởi bổ đôi', 'Bưởi nguyên quả', 'Bưởi tách múi'];
-    let lowered = false,
+    let still = false, lowered = false,
       slow = 0;
     let visible = true,
       drag = null,
@@ -612,17 +564,10 @@ window.initPomelo = function initPomelo(usePhoto) {
       mx = 0,
       my = 0;
     function resize() {
-      const height = lowered
-        ? zoom.open
-          ? 400
-          : 224
-        : zoom.open
-          ? lowPower
-            ? 480
-            : 704
-          : lowPower
-            ? 304
-            : 480;
+      const gpu = Pomelo3D.accelerated;
+      const cap = gpu ? (zoom.open ? (lowPower ? 960 : 1536) : (lowPower ? 680 : 960))
+                      : (zoom.open ? (lowPower ? 624 : 880) : (lowPower ? 410 : 560));
+      const height = lowered ? Math.round(cap * .7 / 4)*4 : cap;
       if (scene && stage.height === height) return;
       stage.width = height * 1.25;
       stage.height = height;
@@ -630,14 +575,14 @@ window.initPomelo = function initPomelo(usePhoto) {
     }
     function paint() {
       const i = model.selectedIndex;
-      const angle = i === 0 ? -0.65 + 0.42 * sin(time * 0.92) : -0.37 + time * 0.68;
+      const angle = i === 0 ? -.49 + .46 * sin(time * .77) : i===1 ? -.35 + time*.56 : -.23 + .56*sin(time*.7);
       const tilt =
         i === 0
-          ? -0.17 + 0.14 * sin(time * 0.93)
+          ? -.075 + .12 * sin(time * .8)
           : i === 1
             ? 0.12 + 0.32 * sin(time * 0.86)
-            : 0.54 + 0.23 * cos(time);
-      const roll = i === 0 ? -0.18 + 0.11 * sin(time * 0.86) : -0.12 + 0.16 * sin(time);
+            : 0.17 + 0.14 * cos(time*.86);
+      const roll = i === 0 ? -.095 + .085 * sin(time * .8) : -.08 + .12 * sin(time*.8);
       scene(yaw + angle + mx, pitch + tilt + my, roll, [true, false, 2][i], time, yaw + mx, pitch + my);
     }
     function active() {
@@ -654,12 +599,12 @@ window.initPomelo = function initPomelo(usePhoto) {
       }
       const elapsed = last ? now - last : 0;
       const dt = min(0.065, elapsed / 1000);
-      if (!drag && effectsOn && last && dt < (lowPower || lowered ? 0.039 : 0.029)) {
+      if (!drag && !still && effectsOn && last && dt < (lowPower || lowered ? 0.039 : 0.029)) {
         schedule();
         return;
       }
       last = now;
-      if (effectsOn && !drag) {
+      if (effectsOn && !drag && !still) {
         mx += (aimX - mx) * 0.15;
         my += (aimY - my) * 0.15;
         yaw += speed * dt;
@@ -677,13 +622,14 @@ window.initPomelo = function initPomelo(usePhoto) {
         usePhoto();
         return;
       }
-      if (effectsOn && !drag) {
+      if (effectsOn && !drag && !still) {
         const late = elapsed > 86 || performance.now() - began > (lowPower ? 37 : 30);
         slow = late ? slow + 1 : max(0, slow - 1);
         if (slow >= 8) {
           slow = 0;
           if (lowered) {
-            usePhoto();
+            // Keep the current pose available for dragging on slow devices.
+            still = true;
             return;
           }
           lowered = true;
@@ -693,6 +639,7 @@ window.initPomelo = function initPomelo(usePhoto) {
       }
     }
     function reset() {
+      magnify(1);
       yaw = pitch = speed = time = hold = aimX = aimY = mx = my = 0;
       stage.setAttribute(
         'aria-label',
@@ -715,6 +662,16 @@ window.initPomelo = function initPomelo(usePhoto) {
     $('#backFruit').onclick = () => change(-1);
     $('#nextFruit').onclick = () => change(1);
     model.onchange = () => change(0);
+    const powers = [...document.querySelectorAll('#fruitMagnify button')];
+    function magnify(value){
+      Pomelo3D.scale(value);
+      zoom.classList.toggle('closeup', value>1);
+      for(const button of powers)button.setAttribute('aria-pressed', Number(button.dataset.scale)===value);
+      speed=0;
+      hold=performance.now()+3200;
+      schedule();
+    }
+    for(const button of powers)button.onclick=()=>magnify(Number(button.dataset.scale));
     function toggleZoom() {
       if (zoom.open) {
         zoom.close();
@@ -730,6 +687,7 @@ window.initPomelo = function initPomelo(usePhoto) {
     expander.onclick = toggleZoom;
     $('#exitZoom').onclick = () => zoom.close();
     zoom.onclose = () => {
+      magnify(1);
       home.append(display);
       home.style.height = '';
       expander.setAttribute('aria-label', (expander.title = 'Phóng to mô hình'));
@@ -794,7 +752,7 @@ window.initPomelo = function initPomelo(usePhoto) {
       schedule();
     };
     display.onpointermove = (e) => {
-      if (!effectsOn || drag || e.pointerType === 'touch') return;
+      if (still || !effectsOn || drag || e.pointerType === 'touch') return;
       const b = stage.getBoundingClientRect();
       aimX = ((e.clientX - b.left) / b.width - 0.5) * 0.67;
       aimY = ((e.clientY - b.top) / b.height - 0.5) * 0.46;
@@ -803,6 +761,7 @@ window.initPomelo = function initPomelo(usePhoto) {
       aimX = aimY = 0;
     };
     document.addEventListener('motionchange', () => {
+      still=false;
       speed = 0;
       schedule();
     });
