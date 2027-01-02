@@ -2,7 +2,7 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bưởi Tuấn Sơn – Đặc sản vườn nhà Tân Lạc, Phú Thọ</title>
     <meta
       name="description"
@@ -31,7 +31,7 @@
     <link rel="icon" href="assets/favicon.png" />
     <link rel="preload" href="assets/fonts/f0.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/f6.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=touch58" />
+    <link rel="stylesheet" href="styles.css?v=fruit3" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -119,7 +119,7 @@
       }
     </script>
     <script defer src="seasons.js"></script>
-    <script defer src="app.js?v=touch58"></script>
+    <script defer src="app.js?v=posted1"></script>
   </head>
   <body>
     <header>
@@ -128,12 +128,12 @@
           <img src="assets/img/ve-1.webp" alt="" width="56" height="56" />
           Bưởi Tuấn Sơn
         </a>
-        <nav id="links" aria-label="Điều hướng chính">
-          <a href="#trang-chu" class="active"><span class="navGlyph"><i data-i="leaf"></i></span>Trang chủ</a>
-          <a href="#san-pham"><span class="navGlyph"><i data-i="citrus"></i></span>Các loại bưởi</a>
-          <a href="#cau-chuyen"><span class="navGlyph"><i data-i="trees"></i></span>Nhà vườn</a>
-          <a href="#bao-quan"><span class="navGlyph"><i data-i="sprout"></i></span>Cẩm nang</a>
-          <a href="#lien-he"><span class="navGlyph"><i data-i="map-pin"></i></span>Địa chỉ</a>
+        <nav id="links">
+          <a href="#trang-chu" class="active">Trang chủ</a>
+          <a href="#san-pham">Các loại bưởi</a>
+          <a href="#cau-chuyen">Nhà vườn</a>
+          <a href="#bao-quan">Cẩm nang</a>
+          <a href="#lien-he">Địa chỉ</a>
         </nav>
         <div class="actions">
           <button id="theme" data-act="themes" aria-label="Đổi phông nền" title="Đổi phông nền"></button>
@@ -145,24 +145,12 @@
             <i data-i="message-circle"></i>
             <span>Liên hệ</span>
           </button>
-          <button class="round menu" data-act="menu" aria-label="Mở menu" aria-expanded="false" aria-controls="gardenMenu" aria-haspopup="dialog">
+          <button class="round menu" data-act="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">
             <i data-i="menu"></i>
           </button>
         </div>
       </div>
     </header>
-    <dialog id="gardenMenu" aria-label="Menu Bưởi Tuấn Sơn">
-      <div class="menuName"><img src="assets/img/ve-1.webp" width="41" height="41" alt="">Bưởi Tuấn Sơn
-        <button type="button" class="round" id="closeGardenMenu" data-act="fold-menu" aria-label="Đóng menu"><i data-i="x"></i></button>
-      </div>
-      <div id="gardenLinksHere"></div>
-      <div class="menuExtras">
-        <button type="button" class="menuOption" data-act="quiz"><i data-i="sliders-horizontal"></i>Chọn bưởi theo khẩu vị</button>
-        <button type="button" class="menuOption" data-act="themes"><i data-i="sun"></i>Phông nền &amp; hiệu ứng</button>
-        <button type="button" class="menuOption" data-act="garden"><i data-i="message-circle"></i>Liên hệ nhà vườn</button>
-      </div>
-      <a class="toGarden" data-channel="phone" href="tel:0976388240"><i data-i="phone"></i><span data-number>0976 388 240</span></a>
-    </dialog>
     <main>
       <section id="trang-chu" class="hero">
         <div class="photo" aria-hidden="true"></div>
@@ -530,8 +518,6 @@
       </div>
     </footer>
     <aside id="floatingContactWrap" aria-label="Liên hệ nhà vườn">
-      <a class="mobileContact callAction" data-channel="phone" href="tel:0976388240"><i data-i="phone"></i>Gọi ngay</a>
-      <a class="mobileContact zaloAction" data-channel="zalo" href="https://zalo.me/0976388240" target="_blank" rel="noopener noreferrer"><i data-i="send"></i>Nhắn Zalo</a>
       <button
         id="contactFabBtn"
         aria-label="Liên hệ"
