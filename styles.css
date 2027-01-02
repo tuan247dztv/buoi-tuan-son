@@ -3863,3 +3863,153 @@ footer h2 {
   width: auto;
   height: auto;
 }
+
+/* Navigation and contact actions sized for touch screens */
+.mobileContact,#gardenMenu:not([open]),.navGlyph{display:none}
+html:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
+@media(max-width:1000px){
+ :root{--height:66px;--topPad:env(safe-area-inset-top,0px)}
+ html{scroll-padding-top:calc(var(--height) + var(--topPad));-webkit-text-size-adjust:100%}
+ header{z-index:10;padding:var(--topPad) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+ button,a,summary{touch-action:manipulation}
+ button,select,a{ -webkit-tap-highlight-color:transparent}
+ .nav .actions{gap:5px}
+ .nav .actions .round,.nav .actions #theme,.top .round,#contactMenuPopover .round{min-height:44px;min-width:44px}
+ .nav .actions button.menu{display:flex;justify-content:center;align-items:center;background:#10583a;border-radius:14px;color:white;width:44px}
+ .nav .actions button.menu .ico{width:24px;height:24px}
+ .nav .actions button.menu:active{background:#0a4029}
+ #gardenMenu{margin:0 0 0 auto;max-height:none;max-width:none;height:100vh;height:100dvh;width:min(356px,91vw);padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) 16px;border-radius:0;box-shadow:-16px 0 42px #06261826;color:var(--ink)}
+ #gardenMenu[open]{display:flex;flex-direction:column;gap:13px}
+ #gardenMenu .menuName{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:0 0 14px;font:700 21px/1.25 var(--title);letter-spacing:-.05em}
+ #gardenMenu .menuName .round{margin-left:auto;color:var(--ink);background:var(--pale);width:44px;height:44px;flex-shrink:0}
+ #gardenMenu #links{position:static;display:flex;flex-flow:column;align-items:stretch;padding:0;gap:5px;box-shadow:none;background:transparent;color:var(--ink)}
+ #gardenMenu #links a,#gardenMenu .menuOption{display:flex;gap:13px;align-items:center;font-size:15px;font-weight:600;min-height:51px;padding:11px 15px;border-radius:13px;color:inherit}
+ #gardenMenu .navGlyph{display:flex;align-items:center}
+ #gardenMenu #links .ico,#gardenMenu .menuOption .ico{width:21px;height:21px}
+ #gardenMenu #links a.active:after{display:none}
+ #gardenMenu #links a.active{background:#10583a;color:white}
+ #gardenMenu #links a.active:before{content:'';order:3;border-radius:50%;width:7px;height:7px;margin-left:auto;background:#ffda84}
+ #gardenMenu .menuExtras{display:grid;border-top:1px solid var(--line);padding-top:12px;gap:5px}
+ #gardenMenu .toGarden{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:auto;padding:15px;border-radius:16px;background:var(--pale);font-size:15px;font-weight:600}
+ .nav .actions .ico{flex:none}
+ .feature .btn,.chips button,.contact a,.btn,.info .btn,#modal .btn,.tools .sort,.tools .search,.product .round,.tasteLinks button,.top button{min-height:46px}
+ .product .round,.top .round{min-width:46px}
+ .contact a{justify-content:center}
+ #modal input,#modal textarea,#modal select,#search,.tools select{font-size:16px}
+ #modal,#fruitZoom{max-height:calc(95dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ .slider button,.fruitBar button{min-height:44px;min-width:44px}
+ #contactMenuPopover{max-height:calc(100dvh - 98px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
+ #contactMenuPopover a{min-height:50px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #gardenMenu[open]{animation:gardenOpen .2s ease-out}
+ @keyframes gardenOpen{from{transform:translateX(100%)}to{transform:translateX(0)}}
+}
+@media(max-width:780px){
+ :root{--height:64px;--dock-height:calc(66px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:calc(var(--dock-height) + 10px)}
+ body{padding-bottom:var(--dock-height)}
+ .nav.wrap{width:calc(100% - 30px);gap:5px}
+ .nav .brand{font-size:clamp(17px,5vw,22px);gap:7px}
+ .nav .brand img{width:clamp(31px,9.8vw,44px)}
+ .nav .actions{gap:3px}
+ .nav .actions #theme{width:44px;padding:0;border:none;justify-content:center}
+ .nav .actions #theme span,.nav .actions #theme .ico:last-child,.nav .actions .gardenLink{display:none}
+ .nav .actions .round .ico,.nav .actions #theme .ico{height:22px;width:22px}
+ #floatingContactWrap{display:grid;grid-template-columns:1fr 1.29fr 1fr;gap:8px;align-items:center;inset:auto 0 0;min-height:var(--dock-height);padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-shadow:0 -5px 25px #082f2012;background:var(--paper);border-top:1px solid var(--line);z-index:9}
+ #floatingContactWrap .mobileContact,#floatingContactWrap #contactFabBtn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:47px;width:100%;padding:8px 0;font-size:clamp(13px,3.55vw,15px);letter-spacing:-.02em;line-height:1.4;border:0;border-radius:13px;font-weight:600;color:var(--green);background:var(--pale);box-shadow:none;white-space:nowrap;transform:none;aspect-ratio:auto}
+ #floatingContactWrap #contactFabBtn[aria-expanded=true]{background:#10472f;color:white}
+ #floatingContactWrap.compact #contactFabBtn:not([aria-expanded=true]){aspect-ratio:auto}
+ #floatingContactWrap.compact #contactFabBtn:not([aria-expanded=true]) span{display:inline}
+ #floatingContactWrap a.zaloAction{background:#105d3d;color:white}
+ #floatingContactWrap a.zaloAction .ico{color:#ffdf8e}
+ #floatingContactWrap #contactFabBtn .ico,#floatingContactWrap .mobileContact .ico{width:19px;height:19px;color:inherit;flex:none}
+ #contactMenuPopover{bottom:calc(100% + 9px);right:12px;width:min(320px,calc(100vw - 24px))}
+ body:has(input:focus,textarea:focus) #floatingContactWrap{visibility:hidden}
+ body>#toast{bottom:calc(var(--dock-height) + 10px)}
+ .hero .intro p{line-height:1.55;text-wrap:pretty}
+ .hero .ctas{gap:9px;margin-top:18px}
+ .hero .ctas .btn{min-height:49px}
+ .photoTools button[data-id]{height:43px;min-width:44px}
+ .slider #viewFruit{min-height:44px}
+ #san-pham .tools{width:100%}
+ #san-pham .tools input{min-width:0;max-width:100%}
+ #san-pham .tools .sort select{min-height:44px}
+ #san-pham #filters{gap:8px}
+ .info h3{overflow-wrap:anywhere}
+ .tasteLinks{flex-wrap:wrap}
+ .tasteLinks button{padding-inline:4px}
+ #lien-he .contact a{font-size:14px;padding:10px 14px}
+ .gardenAddress{min-height:46px}
+ #modal{max-width:100%;margin:auto auto 0;width:min(100%,590px);border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ #modal .top{padding:15px 0 13px;gap:10px}
+ #modal .top h2{font-size:clamp(21px,5.5vw,26px);line-height:1.3}
+ #modal .stack{gap:16px}
+ #modal #content{padding-inline:clamp(15px,4.7vw,24px)}
+ #modal .gardenChannels{gap:9px}
+ #modal .gardenChannels .btn{min-height:48px}
+}
+@media(max-width:580px){
+ .hero:not(.liveFruit) .heroInner{padding-top:26px}
+ .hero .ctas .btn{font-size:clamp(13px,3.55vw,15px);padding:10px 9px;gap:6px}
+ .hero .ctas{flex-wrap:wrap}
+ .hero .slider .photoTools{gap:7px}
+ .hero:not(.liveFruit) .slider{inset-inline:0}
+ #san-pham .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ #san-pham .tools .search{grid-column:1/-1;min-width:0;grid-row:1}
+ #san-pham .tools .compareBtn{grid-column:1;grid-row:2;justify-content:center}
+ #san-pham .tools .sort{grid-column:2;grid-row:2;min-width:140px}
+ #san-pham .filterRow #status{position:static;order:-1;height:auto;max-width:none;width:100%;font-size:13px;margin:0}
+ #san-pham .filterRow{gap:11px;align-items:flex-start}
+ #san-pham .heading{margin-bottom:12px}
+ #san-pham .tools:has(.compareBtn[hidden]) .sort{grid-column:1/-1}
+ #san-pham .tools:has(.compareBtn[hidden]) .sort select{width:100%}
+}
+@media(max-width:389px){
+ .nav.wrap{width:calc(100% - 20px)}
+ .nav .actions{gap:0}
+ .nav .brand{gap:4px}
+ .hero .ctas .ico{display:none}
+ .hero .ctas .btn{padding-inline:10px}
+ .hero .slider .photoTools{gap:5px}
+ .hero .slider #viewFruit .ico{display:none}
+ #floatingContactWrap{gap:6px;padding-inline:8px}
+ .hero .slider #viewFruit{font-size:12px;padding-inline:8px}
+ .tools .compareBtn .ico{display:none}
+}
+@media(max-width:355px){
+ .nav .brand{font-size:16px}
+ .hero .ctas{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;width:100%}
+ .hero .ctas .btn{width:100%;font-size:14px}
+ .hero .slider .photoTools button[data-id]{width:40px;min-width:40px}
+ .hero .slider .photoTools{gap:4px}
+ #floatingContactWrap .mobileContact,#floatingContactWrap #contactFabBtn{font-size:12px;gap:4px}
+ #san-pham .tools .sort{min-width:122px}
+ #san-pham .tools .sort select{font-size:15px}
+}
+@media(max-height:500px) and (max-width:1000px){
+ :root{--height:53px;--dock-height:0px}
+ #floatingContactWrap{display:flex;inset:auto max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) auto;box-shadow:none;border:none;background:transparent;padding:0}
+ #floatingContactWrap .mobileContact,#floatingContactWrap #contactFabBtn span,#floatingContactWrap.compact #contactFabBtn:not([aria-expanded=true]) span{display:none}
+ #floatingContactWrap #contactFabBtn{width:48px;background:#12563a;color:white;border-radius:50%}
+ #contactMenuPopover{right:0}
+}
+#gardenMenu .menuName img{display:block;flex:0 0 42px;width:42px;height:42px;object-fit:contain;margin:0;border-radius:0}
+@media(max-width:360px){#gardenMenu .menuName{font-size:18px;gap:5px}#gardenMenu .menuName img{width:35px;flex-basis:35px}}
+@media(max-width:1000px){
+ .hero #fruitStage{touch-action:pan-y pinch-zoom}
+ #fruitZoom #fruitStage{touch-action:none}
+ .hero.liveFruit .slider #viewFruit .ico{display:block}
+ .modelPicker #modelType{min-height:44px}
+ .fruitBar{max-width:calc(100vw - 18px);box-sizing:border-box}
+ .fruitBar .modelPicker{min-width:0}
+ .fruitBar .modelPicker #modelType{max-width:100%}
+ .hero .slider #viewFruit{touch-action:manipulation}
+}
+@media(max-width:369px){
+ .fruitBar .modelPicker #modelType{font-size:12px;padding:0 16px}
+ .fruitBar .modelPicker .ico:first-child{display:none}
+ .fruitBar .modelPicker .ico:last-child{right:3px}
+ .fruitBar button{min-width:42px}
+}
+@media(max-width:1000px) and (max-height:480px){.menuName{position:sticky;top:0;background:var(--paper);z-index:3}}
