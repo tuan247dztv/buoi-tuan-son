@@ -321,7 +321,7 @@ document.querySelectorAll('dialog').forEach((box) =>
 );
 
 const prefersStill = matchMedia('(prefers-reduced-motion: reduce)');
-const conserve = () => !!navigator.connection?.saveData || prefersStill.matches;
+const conserve = () => !!navigator.connection?.saveData || prefersStill.matches || ['slow-2g','2g'].includes(navigator.connection?.effectiveType);
 const seasonArtLayer = createSeasonEffects($('#seasonArt'));
 let effectsOn = !conserve() && read('ts_motion', true),
   demoTimer = null,
@@ -489,13 +489,36 @@ window.addEventListener('storage', (e) => {
     updateEffects();
   }
 });
-function menu(open) {
-  $('#links').classList.toggle('open', open);
-  $('.menu').setAttribute('aria-expanded', open);
+// Keep one set of navigation links for mobile and desktop.
+const gardenMenu=$('#gardenMenu'), menuToggle=$('button.menu'), pageLinks=$('#links');
+const compactNav=matchMedia('(max-width:1000px)');
+function menu(open){
+  const visible=!!open&&compactNav.matches;
+  pageLinks.classList.toggle('open',visible);
+  menuToggle.setAttribute('aria-expanded',String(visible));
+  if(visible&&!gardenMenu.open){
+    gardenMenu.showModal();
+    gardenMenu.scrollTop=0;
+    $('#closeGardenMenu').focus({preventScroll:true});
+  }else if(!visible&&gardenMenu.open)gardenMenu.close();
 }
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') menu(false);
+function placeLinks(){
+  menu(false);
+  if(compactNav.matches)$('#gardenLinksHere').append(pageLinks);
+  else $('.nav').insertBefore(pageLinks,$('.nav .actions'));
+}
+gardenMenu.addEventListener('close',()=>{if(!gardenMenu.open)menu(false)});
+gardenMenu.addEventListener('click',e=>{
+  if(e.target===gardenMenu&&e.clientX<gardenMenu.getBoundingClientRect().left)menu(false);
 });
+let finger=null;
+gardenMenu.addEventListener('touchstart',e=>{finger=e.touches.length===1?e.touches[0]:null},{passive:true});
+gardenMenu.addEventListener('touchend',e=>{
+ const end=e.changedTouches[0];
+ if(finger&&end.clientX-finger.clientX>76&&Math.abs(end.clientY-finger.clientY)<44)menu(false);
+ finger=null;
+},{passive:true});
+placeLinks();compactNav.addEventListener('change',placeLinks);
 function navUpdate() {
   const links = [...document.querySelectorAll('#links a[href^="#"]')].filter(
     (a) => a.hash && document.getElementById(a.hash.slice(1)),
@@ -507,9 +530,13 @@ function navUpdate() {
       : links
           .filter((a) => document.getElementById(a.hash.slice(1))?.getBoundingClientRect().top < 150)
           .at(-1) || links[0];
-  links.forEach((a) => a.classList.toggle('active', a === active));
+  links.forEach(a=>{
+    a.classList.toggle('active',a===active);
+    if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+  });
 }
-window.addEventListener('scroll', navUpdate, { passive: true });
+let navFrame=0;
+window.addEventListener('scroll',()=>{if(!navFrame)navFrame=requestAnimationFrame(()=>{navFrame=0;navUpdate()})},{ passive:true });
 navUpdate();
 
 // Không gửi thông tin giao dịch. Chỉ nhận đánh giá và yêu cầu tư vấn.
@@ -1093,7 +1120,8 @@ document.addEventListener('click', (event) => {
   const b = event.target.closest('[data-act]'),
     act = b?.dataset.act,
     id = b?.dataset.id;
-  if (act !== 'menu') menu(false);
+  if (gardenMenu.open && act !== 'menu' && (b || event.target.closest('a'))) menu(false);
+  if (act === 'fold-menu') return;
   if (!act) return;
   const p = find(id);
   const actions = {
@@ -1202,6 +1230,11 @@ refreshData();
   function adjustDock() {
     frame = 0;
     if (!popover.hidden) return;
+    if (window.innerWidth<=1000) {
+      wrap.classList.remove('compact');
+      trigger.style.removeProperty('--raise');
+      return;
+    }
     const { right, bottom } = wrap.getBoundingClientRect();
     const box = trigger.getBoundingClientRect();
     const avoid = [...nearby].filter((el) => el.isConnected).map((el) => el.getBoundingClientRect());
@@ -1228,6 +1261,7 @@ refreshData();
     if (!('IntersectionObserver' in window)) return;
     watcher?.disconnect();
     nearby.clear();
+    if(window.innerWidth<=1000){queueDock();return}
     const top = Math.max(0, innerHeight - 332),
       left = Math.max(0, innerWidth - 170);
     watcher = new IntersectionObserver(
@@ -1425,7 +1459,7 @@ refreshData();
     button.disabled = true;
     button.querySelector('span').textContent = 'Đang tải…';
     const script = document.createElement('script');
-    script.src = 'pomelo3d.js?v=fruit3';
+    script.src = 'pomelo3d.js?v=embedded59';
     script.onerror = () => {
       script.remove();
       failed();
